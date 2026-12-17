@@ -113,7 +113,7 @@ export default function Quiz({ title, questions, api, onExit, onRestart }: Props
 
       <div className={`prompt ${picked ? (correct ? 'ok' : 'bad') : ''}`}>
         {q.isNew && <span className="tag-new">YENİ</span>}
-        <div className={q.big ? 'prompt-big jp' : q.jpAnswer ? 'prompt-tr' : 'prompt-word jp'}>{q.prompt}</div>
+        <div className={q.big ? 'prompt-big jp' : q.jpAnswer && !q.promptJp ? 'prompt-tr' : 'prompt-word jp'}>{q.prompt}</div>
         {q.sub && <div className="prompt-sub jp">{q.sub}</div>}
         {q.speak && !q.jpAnswer && (
           <button className="speak" onClick={() => speak(q.speak!)} aria-label="Dinle">🔊</button>

@@ -1,4 +1,5 @@
 import { convert, kanaId, kanaList, type KanaGroup, type Script } from '../data/kana'
+import { KANJI_GROUPS, kanjiId } from '../data/kanji'
 import { DECKS, wordId, type DeckId } from '../data/vocab'
 import type { Progress } from './progress'
 
@@ -11,6 +12,7 @@ export interface Card {
   speak?: string // seslendirilecek Japonca
   big?: boolean // istem büyük harf (kana) mı
   jpAnswer?: boolean // cevaplar Japonca mı (font)
+  promptJp?: boolean // istem Japonca mı (jpAnswer ile birlikte)
   reveal?: string // cevaptan sonra gösterilecek ek bilgi
 }
 
@@ -65,12 +67,45 @@ export function vocabCards(deckIds: DeckId[], dir: VocabDir): Card[] {
   )
 }
 
+export type KanjiMode = 'anlam' | 'okunus'
+
+export function kanjiCards(groupIds: string[], mode: KanjiMode): Card[] {
+  return KANJI_GROUPS.filter((g) => groupIds.includes(g.id)).flatMap((g) =>
+    g.items.map((k) => {
+      if (mode === 'anlam') {
+        return {
+          id: kanjiId(k.k, 'anlam'),
+          prompt: k.k,
+          answer: k.tr,
+          speak: k.ex[0].kana,
+          big: true,
+          reveal: `${k.ex[0].word} (${k.ex[0].kana}) = ${k.ex[0].tr}`,
+        }
+      }
+      // Okunuş: ilk örnek kelime sorulur, cevap hiragana okunuşu
+      return {
+        id: kanjiId(k.k, 'okunus'),
+        prompt: k.ex[0].word,
+        promptJp: true,
+        answer: k.ex[0].kana,
+        speak: k.ex[0].kana,
+        jpAnswer: true,
+        reveal: `${k.ex[0].word} = ${k.ex[0].tr}`,
+      }
+    }),
+  )
+}
+
+export const ALL_KANJI_GROUPS = KANJI_GROUPS.map((g) => g.id)
+
 export function allCards(): Card[] {
   const all: Card[] = [
     ...kanaCards('hiragana', ['temel', 'dakuten', 'yoon']),
     ...kanaCards('katakana', ['temel', 'dakuten', 'yoon']),
     ...vocabCards(['ifade', 'n5', 'is'], 'jp-tr'),
+    ...kanjiCards(ALL_KANJI_GROUPS, 'anlam'),
     ...vocabCards(['ifade', 'n5', 'is'], 'tr-jp'),
+    ...kanjiCards(ALL_KANJI_GROUPS, 'okunus'),
   ]
   return all
 }
@@ -78,6 +113,7 @@ export function allCards(): Card[] {
 /** Doğru cevap + havuzdan 3 farklı yanlış cevap */
 function kindOf(id: string) {
   if (id.startsWith('h:') || id.startsWith('k:')) return 'kana'
+  if (id.startsWith('j:')) return id.endsWith(':o') ? 'kanji-o' : 'kanji'
   return id.endsWith(':r') ? 'tr-jp' : 'jp-tr'
 }
 

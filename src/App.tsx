@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Home from './components/Home'
 import KanaView from './components/KanaView'
+import KanjiView from './components/KanjiView'
 import PlanView from './components/PlanView'
 import Quiz from './components/Quiz'
 import SpeedView from './components/SpeedView'
@@ -8,11 +9,12 @@ import VocabView from './components/VocabView'
 import { allCards, buildSession, type Card, type Question } from './lib/cards'
 import { useProgress } from './lib/progress'
 
-export type Tab = 'home' | 'kana' | 'kelime' | 'hiz' | 'plan'
+export type Tab = 'home' | 'kana' | 'kanji' | 'kelime' | 'hiz' | 'plan'
 
 const TABS: { key: Tab; icon: string; label: string }[] = [
   { key: 'home', icon: '🏠', label: 'Ana' },
   { key: 'kana', icon: 'あ', label: 'Kana' },
+  { key: 'kanji', icon: '漢', label: 'Kanji' },
   { key: 'kelime', icon: '語', label: 'Kelime' },
   { key: 'hiz', icon: '⚡', label: 'Hız' },
   { key: 'plan', icon: '🗾', label: 'Plan' },
@@ -53,6 +55,7 @@ export default function App() {
       <main>
         {tab === 'home' && <Home p={api.p} go={setTab} onReview={() => start('Günlük Tekrar', allCards())} />}
         {tab === 'kana' && <KanaView p={api.p} start={start} />}
+        {tab === 'kanji' && <KanjiView p={api.p} start={start} />}
         {tab === 'kelime' && <VocabView p={api.p} start={start} />}
         {tab === 'hiz' && <SpeedView api={api} />}
         {tab === 'plan' && <PlanView api={api} />}

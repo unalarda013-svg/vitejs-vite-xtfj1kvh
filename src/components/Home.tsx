@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { allCards, countDue, countLearned, kanaCards, vocabCards } from '../lib/cards'
+import { ALL_KANJI_GROUPS, allCards, countDue, countLearned, kanaCards, kanjiCards, vocabCards } from '../lib/cards'
 import { daysUntil, fmt, nextJlpt } from '../lib/dates'
 import { DAILY_GOAL, LEARNED_BOX, level, liveStreak, todayXp, type Progress } from '../lib/progress'
 import type { Tab } from '../App'
@@ -31,11 +31,13 @@ export default function Home({ p, onReview, go }: Props) {
     const hira = kanaCards('hiragana', ['temel', 'dakuten', 'yoon'])
     const kata = kanaCards('katakana', ['temel', 'dakuten', 'yoon'])
     const words = vocabCards(['ifade', 'n5', 'is'], 'jp-tr')
+    const kanji = kanjiCards(ALL_KANJI_GROUPS, 'anlam')
     return {
       due: countDue(allCards(), p),
       hira: [countLearned(hira, p, LEARNED_BOX), hira.length],
       kata: [countLearned(kata, p, LEARNED_BOX), kata.length],
       words: [countLearned(words, p, LEARNED_BOX), words.length],
+      kanji: [countLearned(kanji, p, LEARNED_BOX), kanji.length],
     }
   }, [p])
 
@@ -99,10 +101,20 @@ export default function Home({ p, onReview, go }: Props) {
           <b>Kelimeler</b>
           <Mini a={stats.words[0]} b={stats.words[1]} />
         </button>
+        <button className="tile" onClick={() => go('kanji')}>
+          <span className="tile-jp jp">漢</span>
+          <b>Kanji</b>
+          <Mini a={stats.kanji[0]} b={stats.kanji[1]} />
+        </button>
         <button className="tile" onClick={() => go('hiz')}>
           <span className="tile-jp">⚡</span>
           <b>Hız Modu</b>
           <span className="muted small">60 saniye, rekor kır</span>
+        </button>
+        <button className="tile" onClick={() => go('plan')}>
+          <span className="tile-jp">🗾</span>
+          <b>Japonya Planı</b>
+          <span className="muted small">JLPT & MEXT adımları</span>
         </button>
       </div>
 

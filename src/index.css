@@ -211,3 +211,19 @@ main { flex: 1; padding-bottom: 90px; }
 @media (min-width: 600px) {
   .prompt-big { font-size: 7.5rem; }
 }
+
+/* kanji */
+.kana-cell small.show-muted { opacity: 0.8; font-size: 0.62rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
+.wl-speak { grid-area: d; font-size: 0.8rem; }
+.word-list li:has(.wl-speak) { grid-template-columns: 18px auto 1fr; }
+.sheet-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: flex-end; justify-content: center; z-index: 10; animation: fade 0.2s; }
+.sheet { position: relative; width: 100%; max-width: 560px; background: var(--card); border-radius: 24px 24px 0 0; border: 1px solid var(--line);
+  padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); animation: up 0.25s; max-height: 85dvh; overflow-y: auto; }
+.sheet-x { position: absolute; top: 14px; right: 14px; }
+.sheet-head { display: flex; gap: 18px; align-items: center; margin-bottom: 10px; }
+.sheet-kanji { font-size: 5rem; line-height: 1; padding: 8px 14px; background: var(--bg2); border-radius: 18px; border: 1px solid var(--line); }
+.sheet-tr { font-size: 1.3rem; }
+.readings { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.readings small { display: inline-block; min-width: 34px; font-size: 0.65rem; font-weight: 800; color: var(--accent2); }
+@keyframes fade { from { opacity: 0; } }
+@media (max-width: 380px) { .tabs button { font-size: 0.66rem; } }

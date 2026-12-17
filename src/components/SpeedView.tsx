@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { kanaCards, makeChoices, shuffle, vocabCards, type Card } from '../lib/cards'
+import { ALL_KANJI_GROUPS, kanaCards, kanjiCards, makeChoices, shuffle, vocabCards, type Card } from '../lib/cards'
 import type { ProgressApi } from '../lib/progress'
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 const MODES: { key: string; label: string; jp: string; pool: () => Card[] }[] = [
   { key: 'hira', label: 'Hiragana', jp: 'あ', pool: () => kanaCards('hiragana', ['temel', 'dakuten']) },
   { key: 'kata', label: 'Katakana', jp: 'ア', pool: () => kanaCards('katakana', ['temel', 'dakuten']) },
+  { key: 'kanji', label: 'Kanji', jp: '漢', pool: () => kanjiCards(ALL_KANJI_GROUPS, 'anlam') },
   { key: 'n5', label: 'N5 Kelime', jp: '語', pool: () => vocabCards(['n5'], 'jp-tr') },
   { key: 'is', label: 'Elektrik', jp: '⚡', pool: () => vocabCards(['is'], 'jp-tr') },
 ]
