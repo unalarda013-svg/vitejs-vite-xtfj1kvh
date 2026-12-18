@@ -234,3 +234,7 @@ main { flex: 1; padding-bottom: 90px; }
 .sound-row .btn { flex: none; padding: 10px 16px; }
 .sound-help { margin-top: 10px; line-height: 1.5; }
 .sound-help p { margin: 8px 0 0; }
+
+/* Ana ekrana ekle */
+.btn.install { width: 100%; margin: 12px 0 0; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--bg2); border: 1px dashed var(--accent); }

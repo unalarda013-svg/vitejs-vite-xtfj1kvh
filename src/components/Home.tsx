@@ -4,6 +4,7 @@ import { daysUntil, fmt, nextJlpt } from '../lib/dates'
 import { DAILY_GOAL, LEARNED_BOX, level, liveStreak, todayXp, type Progress } from '../lib/progress'
 import type { Tab } from '../App'
 import SoundCheck from './SoundCheck'
+import { useInstall } from '../lib/install'
 
 interface Props {
   p: Progress
@@ -25,6 +26,7 @@ export default function Home({ p, onReview, go }: Props) {
   const streak = liveStreak(p)
   const today = todayXp(p)
   const lv = level(p.xp)
+  const { canInstall, install } = useInstall()
   const jlpt = nextJlpt()
   const days = daysUntil(jlpt)
   const tip = TIPS[new Date().getDate() % TIPS.length]
@@ -78,6 +80,12 @@ export default function Home({ p, onReview, go }: Props) {
         </span>
         <span className="cta-go">▶</span>
       </button>
+
+      {canInstall && (
+        <button className="btn install" onClick={install}>
+          📲 Telefona ekle <span className="muted small">tek dokunuşla aç</span>
+        </button>
+      )}
 
       <section className="card countdown" onClick={() => go('plan')}>
         <div className="cd-num">{days}</div>
