@@ -227,3 +227,10 @@ main { flex: 1; padding-bottom: 90px; }
 .readings small { display: inline-block; min-width: 34px; font-size: 0.65rem; font-weight: 800; color: var(--accent2); }
 @keyframes fade { from { opacity: 0; } }
 @media (max-width: 380px) { .tabs button { font-size: 0.66rem; } }
+
+/* Ses testi */
+.sound { margin-top: 12px; }
+.sound-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sound-row .btn { flex: none; padding: 10px 16px; }
+.sound-help { margin-top: 10px; line-height: 1.5; }
+.sound-help p { margin: 8px 0 0; }

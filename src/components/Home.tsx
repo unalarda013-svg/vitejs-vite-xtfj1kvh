@@ -3,6 +3,7 @@ import { ALL_KANJI_GROUPS, allCards, countDue, countLearned, kanaCards, kanjiCar
 import { daysUntil, fmt, nextJlpt } from '../lib/dates'
 import { DAILY_GOAL, LEARNED_BOX, level, liveStreak, todayXp, type Progress } from '../lib/progress'
 import type { Tab } from '../App'
+import SoundCheck from './SoundCheck'
 
 interface Props {
   p: Progress
@@ -118,6 +119,8 @@ export default function Home({ p, onReview, go }: Props) {
           <span className="muted small">JLPT, askerlik & MEXT 2030</span>
         </button>
       </div>
+
+      <SoundCheck />
 
       <section className="card tip">💡 {tip}</section>
     </div>
