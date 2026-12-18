@@ -14,7 +14,8 @@ const TIPS = [
   'Her gün 10 dakika, haftada bir 2 saatten çok daha etkilidir.',
   'Yanlış yapmak iyidir: yanlış bildiğin kart daha sık sorulur, beynin onu böyle kazır.',
   'Kelimeyi duyunca sesli tekrar et. Ağzın da öğrenmeli.',
-  'MEXT için İngilizce de şart: Japonca kadar İngilizceye de her gün vakit ayır.',
+  'Tokutei Ginou vizesi için N4 şart; N3 ve üstü iş bulmayı ve maaşı kolaylaştırır.',
+  'Japonlarla sohbet et: Discord veya HelloTalk\'ta haftada birkaç konuşma, dili en hızlı böyle oturtur.',
   'Anime izlerken tanıdık kelimeleri yakalamaya çalış: ありがとう, 分かった, 大丈夫...',
   'JLPT N5 için yaklaşık 800 kelime ve 100 kanji gerekiyor. Her gün 5 yeni kelime = 5 ayda tamam.',
 ]
@@ -114,7 +115,7 @@ export default function Home({ p, onReview, go }: Props) {
         <button className="tile" onClick={() => go('plan')}>
           <span className="tile-jp">🗾</span>
           <b>Japonya Planı</b>
-          <span className="muted small">JLPT & MEXT adımları</span>
+          <span className="muted small">JLPT & çalışma vizesi</span>
         </button>
       </div>
 

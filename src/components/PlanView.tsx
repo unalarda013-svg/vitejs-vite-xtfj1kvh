@@ -23,48 +23,61 @@ const STEPS: Step[] = [
   {
     key: 'n5-half',
     when: 'Mart 2027',
-    title: 'N5 kelimelerinin yarısı',
-    detail: 'Her gün 5 yeni kelime. Uygulamadaki listeyi bitirince Genki / Minna no Nihongo ile devam.',
+    title: 'N5 kelimelerinin yarısı + Irodori\'ye başla',
+    detail: 'Her gün 5 yeni kelime. Japonya Vakfı\'nın ücretsiz Irodori kursu (irodori.jpf.go.jp) Japonya\'da yaşam ve iş için hazırlanmış.',
   },
   {
     key: 'jlpt-apply',
     when: 'Nisan 2027',
     title: 'JLPT Temmuz başvurusu',
-    detail: 'Başvurular genelde Nisan\'da Ankara Üniversitesi üzerinden açılır. Tarih ve ücreti oradan kontrol et.',
+    detail: 'Başvuru yerini ve ücretini jlpt.jp yurtdışı sınav listesinden ve JF Türkiye sayfasından kontrol et.',
   },
   {
     key: 'mext-2028',
-    when: 'Mayıs 2027',
-    title: 'MEXT 2028 lisans bursu başvurusu',
-    detail:
-      'Japonya Büyükelçiliği (Ankara) duyurusunu takip et. Sınav İngilizce: matematik + fizik + İngilizce. Hazır hissetmesen de başvur, deneyim kazanırsın.',
+    when: 'Mayıs 2027 (isteğe bağlı)',
+    title: 'MEXT bursu: ücretsiz piyango bileti',
+    detail: 'Sınavlar İngilizce olduğu için ana plan değil. Başvurmak ücretsiz; istersen dene, istemezsen geç.',
+  },
+  {
+    key: 'onlisans',
+    when: '2027 yazı (tahmini)',
+    title: 'Elektrik önlisans diploması',
+    detail: 'Diplomanı ve transkriptini al. Japonya\'da elektrik işinde çalışmak için mesleki altyapın bu.',
   },
   {
     key: 'n5',
     when: 'Temmuz 2027',
-    title: 'JLPT N5 sınavı (Ankara)',
-    detail: 'Temmuz\'un ilk pazarı. İlk resmi belgen: MEXT mülakatında "Japonca çalışıyorum" demenin kanıtı.',
+    title: 'JLPT N5 sınavı',
+    detail: 'Temmuz\'un ilk pazarı. İlk resmi Japonca belgen.',
     date: firstSunday(2027, 6),
   },
   {
     key: 'n4',
     when: 'Aralık 2027',
     title: 'JLPT N4 sınavı',
-    detail: 'Aralık\'ın ilk pazarı. N4, Tokutei Ginou (Belirli Beceri) çalışma vizesi için istenen seviye.',
+    detail: 'Aralık\'ın ilk pazarı. N4, Tokutei Ginou (Belirli Beceri) çalışma vizesi için şart olan seviye.',
     date: firstSunday(2027, 11),
   },
   {
-    key: 'mext-2029',
-    when: 'Mayıs 2028',
-    title: 'MEXT 2029: asıl güçlü deneme',
-    detail: 'Bu noktaya kadar İngilizce B2\'ye yakın, Japonca N4 olursa çok daha güçlü bir aday olursun.',
+    key: 'ssw-test',
+    when: '2028 başı',
+    title: 'İnşaat beceri sınavı: yer ve tarihi netleştir',
+    detail:
+      'Elektrik işi büyük ihtimalle "Lifeline / tesisat" (ライフライン・設備) sınavına giriyor. Sınav Japonca. Türkiye\'de yapılıp yapılmadığını ve Japonya\'da girme koşullarını jac-skill.or.jp\'den kontrol et.',
+  },
+  {
+    key: 'n3',
+    when: 'Temmuz 2028',
+    title: 'JLPT N3',
+    detail: 'Vize için şart değil ama iş bulmayı, maaşı ve oradaki hayatı çok kolaylaştırır.',
+    date: firstSunday(2028, 6),
   },
 ]
 
 const DAILY = [
   ['🇯🇵', 'Japonca', '15–20 dk: Günlük tekrar + 5 yeni kelime'],
-  ['🇬🇧', 'İngilizce', '30 dk: MEXT sınavı ve mülakat İngilizce, hedef B2'],
-  ['📐', 'Matematik / Fizik', 'Haftada 3 gün: lise konuları, MEXT geçmiş soruları'],
+  ['💬', 'Japonlarla sohbet', 'Haftada birkaç kez: Discord (JP/ENG Exchange, 多言語鯖) veya HelloTalk'],
+  ['⚡', 'Meslek Japoncası', 'Haftada 2 gün: "Elektrik & Şantiye" destesi'],
 ]
 
 export default function PlanView({ api }: Props) {
@@ -75,7 +88,7 @@ export default function PlanView({ api }: Props) {
     <div className="page">
       <h1>Japonya Planı 🗾</h1>
       <p className="muted">
-        Hedef: JLPT ile Japoncayı belgelemek, MEXT bursuyla ücretsiz okumak, olmazsa N4 ile çalışma vizesi.
+        Hedef: Japoncayı JLPT ile belgelemek ve Tokutei Ginou vizesiyle Japonya'da elektrik alanında çalışmak. İngilizce şart değil.
         Tamamladıkça işaretle. ({doneCount}/{STEPS.length})
       </p>
 
@@ -115,7 +128,7 @@ export default function PlanView({ api }: Props) {
 
       <p className="muted small">
         ⚠️ Tarihler geçmiş yılların düzenine göre hesaplandı. Kesin tarihleri her zaman resmi sayfalardan kontrol et:
-        Japonya Büyükelçiliği (MEXT) ve Ankara Üniversitesi (JLPT).
+        jlpt.jp (JLPT), jac-skill.or.jp (beceri sınavı) ve Adalet Bakanlığı göçmenlik sitesi (vize).
       </p>
 
       <button
