@@ -21,28 +21,22 @@ const STEPS: Step[] = [
     detail: 'Kana sekmesinde iki alfabeyi de "iyi" (yeşil) seviyeye getir. Günde 15 dakika yeter.',
   },
   {
+    key: 'efset-1',
+    when: 'Ocak 2027',
+    title: 'İlk EF SET: İngilizce başlangıç noktan',
+    detail: 'efset.org\'da ücretsiz, 50 dakika. Sonucu not et; her 3 ayda bir tekrar gir ve ilerlemeyi gör.',
+  },
+  {
     key: 'n5-half',
     when: 'Mart 2027',
     title: 'N5 kelimelerinin yarısı + Irodori\'ye başla',
-    detail: 'Her gün 5 yeni kelime. Japonya Vakfı\'nın ücretsiz Irodori kursu (irodori.jpf.go.jp) Japonya\'da yaşam ve iş için hazırlanmış.',
+    detail: 'Her gün 5 yeni kelime. Japonya Vakfı\'nın ücretsiz Irodori kursu (irodori.jpf.go.jp).',
   },
   {
     key: 'jlpt-apply',
     when: 'Nisan 2027',
     title: 'JLPT Temmuz başvurusu',
     detail: 'Başvuru yerini ve ücretini jlpt.jp yurtdışı sınav listesinden ve JF Türkiye sayfasından kontrol et.',
-  },
-  {
-    key: 'mext-2028',
-    when: 'Mayıs 2027 (isteğe bağlı)',
-    title: 'MEXT bursu: ücretsiz piyango bileti',
-    detail: 'Sınavlar İngilizce olduğu için ana plan değil. Başvurmak ücretsiz; istersen dene, istemezsen geç.',
-  },
-  {
-    key: 'onlisans',
-    when: '2027 yazı (tahmini)',
-    title: 'Elektrik önlisans diploması',
-    detail: 'Diplomanı ve transkriptini al. Japonya\'da elektrik işinde çalışmak için mesleki altyapın bu.',
   },
   {
     key: 'n5',
@@ -55,29 +49,66 @@ const STEPS: Step[] = [
     key: 'n4',
     when: 'Aralık 2027',
     title: 'JLPT N4 sınavı',
-    detail: 'Aralık\'ın ilk pazarı. N4, Tokutei Ginou (Belirli Beceri) çalışma vizesi için şart olan seviye.',
+    detail: 'Aralık\'ın ilk pazarı. Hâlâ okuldayken alırsın.',
     date: firstSunday(2027, 11),
   },
   {
-    key: 'ssw-test',
-    when: '2028 başı',
-    title: 'İnşaat beceri sınavı: yer ve tarihi netleştir',
-    detail:
-      'Elektrik işi büyük ihtimalle "Lifeline / tesisat" (ライフライン・設備) sınavına giriyor. Sınav Japonca. Türkiye\'de yapılıp yapılmadığını ve Japonya\'da girme koşullarını jac-skill.or.jp\'den kontrol et.',
+    key: 'sube',
+    when: 'Bahar 2028',
+    title: 'Askerlik şubesine danış',
+    detail: 'Mezuniyet sonrası celp zamanını, süreni ve dönem seçme imkânını sor. Askerliği gitmeden bitirmek en temiz yol.',
+  },
+  {
+    key: 'onlisans',
+    when: 'Yaz 2028',
+    title: 'Elektrik önlisans diploması',
+    detail: 'Diploma + transkript al. MEXT başvurusu için İngilizce tercümesini yeminli tercüman + noter ile yaptırırsın.',
   },
   {
     key: 'n3',
     when: 'Temmuz 2028',
     title: 'JLPT N3',
-    detail: 'Vize için şart değil ama iş bulmayı, maaşı ve oradaki hayatı çok kolaylaştırır.',
+    detail: 'Askerlikten önce son büyük Japonca adımın.',
     date: firstSunday(2028, 6),
+  },
+  {
+    key: 'askerlik',
+    when: '2028–2029',
+    title: 'Askerlik',
+    detail: 'Telefon izin verdikçe kısa Japonca/İngilizce tekrarlar; unutmamak yeter, ilerleme şart değil.',
+  },
+  {
+    key: 'mext-prep',
+    when: 'Ocak–Nisan 2029',
+    title: 'MEXT sınav hazırlığı',
+    detail: 'studyinjapan.go.jp\'deki geçmiş İngilizce, Matematik ve Fizik sorularını çöz. Süre tutarak, cevap anahtarıyla kontrol et.',
+  },
+  {
+    key: 'mext-2030',
+    when: 'Mayıs 2029',
+    title: 'MEXT 2030 lisans bursu başvurusu',
+    detail: 'Japonya Büyükelçiliği (Ankara) duyurusunu Nisan\'dan itibaren her hafta kontrol et. Yazılı sınav ~Temmuz, mülakat ~Ağustos.',
+  },
+  {
+    key: 'n2',
+    when: 'Aralık 2029',
+    title: 'JLPT N2',
+    detail: 'MEXT sonucunu beklerken. Hazırlık yılında ve iş ararken büyük avantaj.',
+    date: firstSunday(2029, 11),
+  },
+  {
+    key: 'japonya',
+    when: 'Nisan 2030',
+    title: '🇯🇵 Japonya\'ya gidiş',
+    detail: '1 yıl hazırlık + 4 yıl üniversite. Yedek kapı: kazanamazsan Tokutei Ginou (N4 + beceri sınavı) hâlâ açık.',
   },
 ]
 
 const DAILY = [
   ['🇯🇵', 'Japonca', '15–20 dk: Günlük tekrar + 5 yeni kelime'],
+  ['🇬🇧', 'İngilizce', '20 dk, baskısız: Japonlarla İngilizce sohbet, anime/dizi İngilizce altyazıyla'],
   ['💬', 'Japonlarla sohbet', 'Haftada birkaç kez: Discord (JP/ENG Exchange, 多言語鯖) veya HelloTalk'],
-  ['⚡', 'Meslek Japoncası', 'Haftada 2 gün: "Elektrik & Şantiye" destesi'],
+  ['📐', 'Matematik / Fizik', '2028\'den itibaren haftada 2–3 gün: lise konuları + MEXT geçmiş soruları'],
 ]
 
 export default function PlanView({ api }: Props) {
@@ -88,7 +119,7 @@ export default function PlanView({ api }: Props) {
     <div className="page">
       <h1>Japonya Planı 🗾</h1>
       <p className="muted">
-        Hedef: Japoncayı JLPT ile belgelemek ve Tokutei Ginou vizesiyle Japonya'da elektrik alanında çalışmak. İngilizce şart değil.
+        Hedef: MEXT bursuyla 2030'da Japonya'da ücretsiz üniversite. İngilizce sadece giriş sınavında lazım; içeride her şey Japonca. Yedek: Tokutei Ginou.
         Tamamladıkça işaretle. ({doneCount}/{STEPS.length})
       </p>
 
@@ -128,7 +159,7 @@ export default function PlanView({ api }: Props) {
 
       <p className="muted small">
         ⚠️ Tarihler geçmiş yılların düzenine göre hesaplandı. Kesin tarihleri her zaman resmi sayfalardan kontrol et:
-        jlpt.jp (JLPT), jac-skill.or.jp (beceri sınavı) ve Adalet Bakanlığı göçmenlik sitesi (vize).
+        Japonya Büyükelçiliği (MEXT), jlpt.jp (JLPT), e-Devlet / askerlik şubesi (askerlik).
       </p>
 
       <button
