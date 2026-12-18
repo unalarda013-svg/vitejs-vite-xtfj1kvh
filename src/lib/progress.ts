@@ -95,7 +95,11 @@ export function useProgress() {
   const [p, setP] = useState<Progress>(load)
 
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(p))
+    try {
+      localStorage.setItem(KEY, JSON.stringify(p))
+    } catch {
+      /* depolama kapalı: ilerleme sadece bu oturumda kalır */
+    }
   }, [p])
 
   /** Bir kart cevaplandığında kutusunu günceller */
