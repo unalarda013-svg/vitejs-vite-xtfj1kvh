@@ -1,121 +1,73 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import Home from './components/Home'
+import KanaView from './components/KanaView'
+import KanjiView from './components/KanjiView'
+import PlanView from './components/PlanView'
+import Quiz from './components/Quiz'
+import SpeedView from './components/SpeedView'
+import VocabView from './components/VocabView'
+import { allCards, buildSession, type Card, type Question } from './lib/cards'
+import { useProgress } from './lib/progress'
 
-function App() {
-  const [count, setCount] = useState(0)
+export type Tab = 'home' | 'kana' | 'kanji' | 'kelime' | 'hiz' | 'plan'
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+const TABS: { key: Tab; icon: string; label: string }[] = [
+  { key: 'home', icon: '🏠', label: 'Ana' },
+  { key: 'kana', icon: 'あ', label: 'Kana' },
+  { key: 'kanji', icon: '漢', label: 'Kanji' },
+  { key: 'kelime', icon: '語', label: 'Kelime' },
+  { key: 'hiz', icon: '⚡', label: 'Hız' },
+  { key: 'plan', icon: '🗾', label: 'Plan' },
+]
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+interface Session {
+  title: string
+  pool: Card[]
+  questions: Question[]
+  n: number
 }
 
-export default App
+export default function App() {
+  const api = useProgress()
+  const [tab, setTab] = useState<Tab>('home')
+  const [session, setSession] = useState<Session | null>(null)
+
+  const start = (title: string, pool: Card[]) =>
+    setSession({ title, pool, questions: buildSession(pool, api.p), n: Date.now() })
+
+  if (session) {
+    return (
+      <div className="app">
+        <Quiz
+          key={session.n}
+          title={session.title}
+          questions={session.questions}
+          api={api}
+          onExit={() => setSession(null)}
+          onRestart={() => start(session.title, session.pool)}
+        />
+      </div>
+    )
+  }
+
+  return (
+    <div className="app">
+      <main>
+        {tab === 'home' && <Home p={api.p} go={setTab} onReview={() => start('Günlük Tekrar', allCards())} />}
+        {tab === 'kana' && <KanaView p={api.p} start={start} />}
+        {tab === 'kanji' && <KanjiView p={api.p} start={start} />}
+        {tab === 'kelime' && <VocabView p={api.p} start={start} />}
+        {tab === 'hiz' && <SpeedView api={api} />}
+        {tab === 'plan' && <PlanView api={api} />}
+      </main>
+      <nav className="tabs">
+        {TABS.map((t) => (
+          <button key={t.key} className={tab === t.key ? 'on' : ''} onClick={() => setTab(t.key)}>
+            <span className="tab-icon jp">{t.icon}</span>
+            <span>{t.label}</span>
+          </button>
+        ))}
+      </nav>
+    </div>
+  )
+}
