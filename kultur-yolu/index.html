@@ -104,47 +104,47 @@ main{max-width:1240px;margin:auto;padding:20px 16px 40px}
 <script>
 {
 const IMG = {
-  hali:['img/hali.jpg','El dokuması kilim','Maddi kültürümüzün renkli bir örneği'],
-  cay:['img/cay.jpg','İnce belli bardakta çay','Misafirperverliğimizin simgesi'],
-  kahve:['img/kahve.jpg','Türk kahvesi','Paylaşılan bir sohbet geleneği'],
-  carsi:['img/carsi.jpg','Kapalıçarşı’da bayrağımız','Bağımsızlığımızın sembolü'],
-  ayasofya:['img/ayasofya.jpg','Ayasofya','Yüzyılların ortak mirası'],
-  mehter:['img/mehter.jpg','Mehter takımı','Uyum içinde birlikte yürüyüş'],
-  davul:['img/davul.jpg','Mehterin davulları','Birlikte çalınınca güçlü bir ses'],
-  ataturk:['img/ataturk.jpg','Mustafa Kemal Atatürk','Kurtuluş Savaşı’nın önderi'],
-  sur:['img/sur.jpg','Surlar ve bayrak','Geçmişten bugüne birlik'],
-  bayrak:['img/bayrak.jpg','Boğaz’da Türk bayrağı','Yolun sonu: birlikte güçlüyüz']
+  zurna:['img/zurna.jpg','Mehterin zurnası','Çalgılarımız da maddi kültürümüzdür'],
+  lokum:['img/lokum.jpg','Bayram ikramı lokum','Misafire ikram geleneğimiz'],
+  simit:['img/simit.jpg','Simit','Sofralarımızda paylaşılan bir lezzet'],
+  sancak:['img/sancak.jpg','Bayrak taşıyan mehter','Bayrağımız bağımsızlığımızın sembolü'],
+  sultanahmet:['img/sultanahmet.jpg','Sultanahmet Camii','Yüzyılların ortak mirası'],
+  kos:['img/kos.jpg','Mehterin kös davulu','Birlikte çalınınca güçlü bir ses'],
+  boru:['img/boru.jpg','Mehter yürüyüşü','Herkes kendi görevini yapar'],
+  anitkabir:['img/anitkabir.jpg','Anıtkabir','Atatürk’ün ebedi istirahatgâhı'],
+  cevgen:['img/cevgen.jpg','Uyum içinde yürüyüş','Dayanışma birlikte adım atmaktır'],
+  gulhane:['img/gulhane.jpg','Dalgalanan bayrağımız','Yolun sonu: birlikte güçlüyüz']
 };
 // Each stop: photo + a pool of questions; one is drawn per game.
 // t: mc = çoktan seçmeli, tf = doğru-yanlış, match = eşleştirme
 const STOPS = [
- {img:'hali',pool:[
+ {img:'zurna',pool:[
   {t:'mc',q:'Aşağıdakilerden hangisi maddi kültür ögesidir?',o:['Atasözü','Türkü','Kilim','Gelenek'],a:2,e:'Kilim elle tutulur, gözle görülür; bu yüzden maddi kültürdür.'},
   {t:'tf',q:'Kültür, bir toplumun yalnızca maddi değerlerinden oluşur.',a:false,e:'Kültür hem maddi (halı, cami) hem manevi (dil, türkü) değerlerden oluşur.'}]},
- {img:'cay',pool:[
+ {img:'lokum',pool:[
   {t:'mc',q:'Bayramlarda büyüklerimizi ziyaret etmek en çok neye katkı sağlar?',o:['Aile bağlarının güçlenmesine','Ekonominin büyümesine','Nüfusun artmasına','Teknolojinin gelişmesine'],a:0,e:'Bayram ziyaretleri aile ve akrabalık bağlarını güçlendirir.'},
   {t:'tf',q:'Misafire çay ikram etmek misafirperverlik geleneğimizin bir parçasıdır.',a:true,e:'Misafire ikramda bulunmak kültürümüzün güzel geleneklerindendir.'}]},
- {img:'kahve',pool:[
+ {img:'simit',pool:[
   {t:'mc',q:'Aşağıdakilerden hangisi manevi kültür ögesidir?',o:['Köprü','Cami','Halı','Atasözü'],a:3,e:'Atasözleri sözlü olarak aktarılır; manevi kültüre örnektir.'},
   {t:'mc',q:'İnsanların duygu ve düşüncelerini paylaşmasını sağlayan en önemli bağ hangisidir?',o:['Ortak dil','İklim','Yer şekilleri','Nüfus'],a:0,e:'Ortak dilimiz Türkçe, birbirimizi anlamamızı sağlar.'}]},
- {img:'carsi',pool:[
+ {img:'sancak',pool:[
   {t:'mc',q:'Aşağıdakilerden hangisi milli değerlerimizden biri değildir?',o:['Bayrak','İstiklal Marşı','Vatan','Moda kıyafetler'],a:3,e:'Moda kıyafetler değişir; milli değer değildir.'},
   {t:'tf',q:'Bayrağımız ve İstiklal Marşı milli değerlerimiz arasındadır.',a:true,e:'Bayrağımız bağımsızlığımızın, İstiklal Marşı milli mücadelemizin sembolüdür.'}]},
- {img:'ayasofya',pool:[
+ {img:'sultanahmet',pool:[
   {t:'mc',q:'Ayasofya gibi tarihi eserleri korumamızın temel amacı nedir?',o:['Gelecek nesillere aktarmak','Turist sayısını azaltmak','Yerine yeni yapılar yapmak','Şehirleri büyütmek'],a:0,e:'Kültürel miras, gelecek nesillere emanet olarak aktarılır.'},
   {t:'tf',q:'Tarihi eserleri korumak yalnızca devletin görevidir, vatandaşların bir sorumluluğu yoktur.',a:false,e:'Kültürel mirası korumak hepimizin görevidir.'}]},
- {img:'mehter',pool:[
+ {img:'kos',pool:[
   {t:'mc',q:'“Köyde bir evin yapımına bütün köylülerin birlikte yardım etmesi” hangi geleneğe örnektir?',o:['Ahilik','İmece','Vakıf','Lonca'],a:1,e:'İmece, bir işin herkes tarafından birlikte yapılmasıdır.'},
   {t:'tf',q:'İmece, köyde bir işin herkes tarafından birlikte yapılmasıdır.',a:true,e:'Doğru! İmece yardımlaşma kültürümüzün güzel bir örneğidir.'}]},
- {img:'davul',pool:[
+ {img:'boru',pool:[
   {t:'match',q:'Kavramları doğru açıklamalarıyla eşleştir.',pairs:[['Ahilik','Esnafın dürüstlük ve yardımlaşma teşkilatı'],['Vakıf','Çeşme, okul ve aşevi yaptıran hayır kuruluşu'],['Maddi kültür','Halı, kilim, cami gibi eserler'],['Manevi kültür','Dil, türküler ve atasözleri']],e:'Dört eşleştirmenin hepsini bulmak tam puan getirir.'}]},
- {img:'ataturk',pool:[
+ {img:'anitkabir',pool:[
   {t:'mc',q:'Kurtuluş Savaşı’nda farklı bölgelerden insanları bir araya getiren temel duygu hangisidir?',o:['Merak','Vatan sevgisi','Rekabet','Kıskançlık'],a:1,e:'Ortak vatan sevgisi milletimizi tek yürek yaptı.'},
   {t:'tf',q:'Kurtuluş Savaşı’nda kadınlar cepheye cephane taşıyarak destek oldu.',a:true,e:'Kadınlar, çocuklar ve yaşlılar da mücadeleye destek verdi.'}]},
- {img:'sur',pool:[
+ {img:'cevgen',pool:[
   {t:'mc',q:'Depremde yurdun her yerinden yardım gönderilmesi hangi değerin göstergesidir?',o:['Bağımsızlık','Dayanışma','Bilimsellik','Rekabet'],a:1,e:'Zor günlerde birbirimize destek olmak dayanışmadır.'},
   {t:'tf',q:'Bayram ziyaretleri aile bağlarını zayıflatır.',a:false,e:'Tam tersine, bayram ziyaretleri aile bağlarını güçlendirir.'}]},
- {img:'bayrak',pool:[
+ {img:'gulhane',pool:[
   {t:'mc',q:'Ortak değerlerin toplumsal birliğe etkisiyle ilgili hangisi söylenemez?',o:['Aidiyet duygusunu güçlendirir','Dayanışmayı artırır','İnsanları birbirinden uzaklaştırır','Huzurlu bir toplum oluşturur'],a:2,e:'Ortak değerler insanları birbirine yaklaştırır, uzaklaştırmaz.'}]}
 ];
 const TIME = 25, KIND = {mc:'Çoktan seçmeli',tf:'Doğru mu, yanlış mı?',match:'Eşleştirme'};
@@ -172,11 +172,11 @@ function road() {
 function start() {
   stopTimer();
   hud();
-  const [src, t] = IMG.bayrak;
+  const [src, t] = IMG.gulhane;
   app.innerHTML = `<div class="screen pop">
    <div class="intro">
     <h2>Kültür Yolu’na hoş geldin!</h2>
-    <p>Kilimden Ayasofya’ya, mehterden Kurtuluş Savaşı’na uzanan 10 duraklı bir yolculuk. Her durakta kültürel bağlarımız ve milli değerlerimizle ilgili bir soru seni bekliyor.</p>
+    <p>Mehterden Sultanahmet’e, lokumdan Anıtkabir’e uzanan 10 duraklı bir yolculuk. Her durakta kültürel bağlarımız ve milli değerlerimizle ilgili bir soru seni bekliyor.</p>
     <ul class="rules">
      <li><b>10</b>Her doğru cevap 10 puan, hızlı cevap ek puan getirir.</li>
      <li><b>♥</b>3 canın var. Yanlış cevapta ya da süre bitince bir can gider.</li>
@@ -319,7 +319,7 @@ function end() {
     <div class="row" style="margin-top:12px"><button class="btn" id="again">Tekrar oyna</button><button class="btn ghost" id="home">Başa dön</button></div>
     <div class="review">${S.res.map((r, k) => `<div class="${r.ok ? 'y' : 'n'}"><i>${k + 1}. ${r.ok ? 'Doğru' : 'Yanlış'}</i><span>${esc(r.q)}</span></div>`).join('')}</div>
    </div>
-   <div class="hero"><img src="${IMG.mehter[0]}" alt="Mehter takımı"></div>
+   <div class="hero"><img src="${IMG.kos[0]}" alt="Mehterin kös davulu"></div>
   </div>`;
   $('#again').onclick = () => { S = fresh(); S.scr = 'play'; play(); };
   $('#home').onclick = () => { S = fresh(); start(); };
