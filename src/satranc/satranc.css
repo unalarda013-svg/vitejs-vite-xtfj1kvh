@@ -1,0 +1,141 @@
+/* İznik çinisi: kobalt zemin, beyaz sır, firuze, mercan kırmızısı. İki temada da aynı. */
+:root {
+  color-scheme: dark;
+  --cobalt: #1c3f9e; --deep: #122a70; --ink: #0d1d52; --glaze: #f4f9fa; --turq: #46a9b8; --pale: #d9eef1; --coral: #e8452f;
+  --ease: cubic-bezier(.3, .9, .3, 1);
+}
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--cobalt); color: var(--glaze); font: 17px/1.45 'Alegreya Sans', 'Segoe UI', sans-serif; overflow-x: clip }
+h1, h2, p, ol { margin: 0; padding: 0 }
+h1, h2, .status strong { font-family: Lalezar, 'Alegreya Sans', sans-serif; font-weight: 400; line-height: 1.05 }
+
+main {
+  --side: min(100vw - 32px, 100dvh - 150px, 760px);
+  min-height: 100dvh; display: grid; grid-template: "table head" auto "table panel" 1fr / var(--side) minmax(0, 320px);
+  gap: 20px 40px; justify-content: center; align-content: center; padding: 20px 16px;
+}
+header { grid-area: head } .table { grid-area: table } aside { grid-area: panel; display: flex; flex-direction: column; gap: 12px }
+h1 { font-size: 48px }
+h2 { font-size: 24px }
+.status { margin-top: 8px; display: flex; flex-direction: column }
+.status strong { font-size: 28px; color: #9fe3ec; animation: rise .4s var(--ease) }
+
+button { font: inherit; font-weight: 500; color: inherit; min-height: 44px; padding: 6px 14px; border: 0; border-radius: 8px; background: var(--deep); cursor: pointer; transition: background .15s, transform .15s }
+button:hover:not(:disabled) { background: #0d2160 }
+button:active:not(:disabled) { transform: scale(.96) }
+button:disabled { opacity: .45; cursor: default }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px }
+.primary { background: #cf3521; font-weight: 700; color: #fff }
+.primary:hover:not(:disabled) { background: #b32a18 }
+.quiet { background: none; box-shadow: inset 0 0 0 1.5px #ffffff55 }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.nav { grid-template-columns: repeat(4, 1fr) } .nav button { font-size: 22px; line-height: 1 }
+
+.strip { display: flex; align-items: center; gap: 10px; min-height: 44px; opacity: .8; transition: opacity .3s }
+.strip.on { opacity: 1 }
+.chip { width: 16px; height: 16px; border-radius: 50%; background: var(--glaze); border: 2px solid var(--glaze); flex: none }
+.chip.b { background: var(--ink) }
+.on .chip { box-shadow: 0 0 0 4px var(--coral) }
+.taken { display: flex; flex-wrap: wrap; flex: 1; align-items: center }
+.taken .glyph { width: 22px; height: 22px; margin-right: -8px; animation: rise .4s .25s both var(--ease) }
+.taken .glyph.b { stroke: #b9cbf6; stroke-width: 5 }
+.taken em { font-style: normal; margin-left: 14px; font-weight: 700 }
+time { font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; background: var(--deep); padding: 2px 12px; border-radius: 6px }
+time.low { background: #cf3521 }
+
+/* Çini bordür: lale ve yaprak */
+.frame {
+  padding: clamp(14px, 3.4vw, 28px); border-radius: 6px; box-shadow: 0 14px 0 -4px var(--deep);
+  background: var(--glaze) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg id='a'%3E%3Cpath d='M14 26C6 20 7 10 9 5l3 5 2-7 2 7 3-5c2 5 3 15-5 21z' fill='%23e8452f'/%3E%3Cpath d='M42 27c-9-3-11-12-9-21 3 5 6 7 9 7s6-2 9-7c2 9 0 18-9 21z' fill='%231c3f9e'/%3E%3Ccircle cx='28' cy='14' r='2.6' fill='%2346a9b8'/%3E%3Ccircle cx='0' cy='14' r='2.6' fill='%2346a9b8'/%3E%3Ccircle cx='56' cy='14' r='2.6' fill='%2346a9b8'/%3E%3C/g%3E%3Cg transform='translate(28 28)'%3E%3Cpath d='M14 26C6 20 7 10 9 5l3 5 2-7 2 7 3-5c2 5 3 15-5 21z' fill='%23e8452f'/%3E%3Cpath d='M-14 27c-9-3-11-12-9-21 3 5 6 7 9 7s6-2 9-7c2 9 0 18-9 21z' fill='%231c3f9e'/%3E%3C/g%3E%3C/svg%3E") 0 0 / clamp(28px, 6.8vw, 56px);
+}
+.board { position: relative; background: var(--turq); aspect-ratio: 1; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); outline: 3px solid var(--cobalt); user-select: none; -webkit-user-select: none }
+.sq { min-height: 0; padding: 0; border-radius: 0; position: relative; color: var(--ink); animation: tile .5s var(--d) both var(--ease) }
+.sq:active:not(:disabled) { transform: none }
+.sq.light, .sq.light:hover:not(:disabled) { background: var(--pale) }
+.sq.dark, .sq.dark:hover:not(:disabled) { background: var(--turq) }
+.sq.last.light, .sq.last.light:hover:not(:disabled) { background: #f7c9b4 }
+.sq.last.dark, .sq.last.dark:hover:not(:disabled) { background: #e59a83 }
+.sq.sel { box-shadow: inset 0 0 0 4px var(--coral) }
+.sq:focus-visible { outline: 4px solid var(--ink); outline-offset: -4px; z-index: 1 }
+.sq::after { content: ''; position: absolute; inset: 0; margin: auto; border-radius: 50%; transform: scale(0); transition: transform .2s var(--ease) }
+.sq.go::after { width: 30%; height: 30%; background: var(--cobalt); transform: none }
+.sq.take::after { width: 92%; height: 92%; border: 5px solid var(--coral); transform: none }
+.sq.check::after { width: 100%; height: 100%; background: radial-gradient(#e8452f 30%, #e8452f00 72%); animation: pulse .8s infinite alternate ease-in-out }
+.rank, .file { position: absolute; font-size: 13px; line-height: 1; font-weight: 700 }
+.rank { left: 3px; top: 3px } .file { right: 3px; bottom: 3px }
+.won .sq { animation: wave .7s var(--d) both var(--ease) }
+
+.man { position: absolute; width: 12.5%; height: 12.5%; left: 0; top: 0; pointer-events: none; transition: transform .38s var(--ease), opacity .2s .2s; will-change: transform; animation: appear .3s var(--d) backwards }
+.man > div { width: 100%; height: 100%; display: grid; place-items: center }
+.mover { z-index: 3 }
+.mine { pointer-events: auto; touch-action: none; cursor: grab }
+.held { z-index: 5; transition: none; cursor: grabbing }
+.held .glyph { transform: scale(1.22) translateY(-6%) }
+.dead { opacity: 0; pointer-events: none }
+.dead .glyph { transform: scale(.3) rotate(50deg); transition-delay: .18s }
+.glyph { width: 92%; height: 92%; display: block; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; transition: transform .25s var(--ease) }
+.glyph.w { fill: #fff; stroke: var(--ink) }
+.glyph.b { fill: #18327f; stroke: #081238 }
+.glyph .detail { fill: none; stroke-width: 4 }
+.glyph.b .detail { stroke: #a9d8ef }
+.mine:hover .glyph { transform: translateY(-5%) }
+.slide { animation: slide .38s ease-in-out }
+.hop { animation: hop .42s ease-in-out }
+.fall { animation: fall .9s .45s forwards cubic-bezier(.5, 0, .7, 1); transform-origin: 72% 88% }
+
+.boom { position: absolute; width: 12.5%; height: 12.5%; pointer-events: none; z-index: 4 }
+.boom i { position: absolute; inset: 42%; background: var(--coral); opacity: 0; animation: shard .55s .22s ease-out }
+.boom i:nth-child(3n) { background: var(--cobalt) } .boom i:nth-child(3n+1) { background: #fff }
+.arrow { position: absolute; inset: 0; pointer-events: none; z-index: 4 }
+.arrow line { stroke: var(--coral); stroke-width: .16; stroke-dasharray: 1; animation: draw .45s ease-out } .arrow marker path { fill: var(--coral) }
+.rain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 6 }
+.rain i { position: absolute; top: -5%; width: 2.6%; height: 2.6%; background: var(--coral); animation: rain 2.6s var(--d) 2 both linear }
+.rain i:nth-child(3n) { background: var(--cobalt) } .rain i:nth-child(3n+1) { background: #fff }
+.promo { position: absolute; inset: 0; margin: auto; width: 86%; height: max-content; z-index: 7; padding: 16px; border-radius: 10px; background: var(--deep); display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; animation: rise .3s var(--ease) }
+.promo p, .promo .cancel { grid-column: 1 / -1 }
+.promo button { background: var(--turq); color: var(--ink); padding: 6px 2px; text-transform: capitalize }
+.promo .glyph { height: auto; margin: auto }
+.promo button:hover:not(:disabled) { background: var(--pale) }
+
+.moves { list-style: none; flex: 1 1 120px; min-height: 120px; max-height: 280px; overflow-y: auto; background: var(--deep); border-radius: 8px; padding: 8px }
+.moves li { display: grid; grid-template-columns: 36px 1fr 1fr; align-items: center; animation: rise .3s var(--ease) }
+.moves li.empty { display: block; padding: 8px }
+.moves span { text-align: right; padding-right: 8px; font-variant-numeric: tabular-nums }
+.moves button { min-height: 36px; padding: 2px 10px; text-align: left; background: none; font-weight: 700 }
+.moves button[aria-current=true] { background: var(--glaze); color: var(--ink) }
+
+dialog { border: 0; border-radius: 12px; padding: 24px; width: min(440px, 100vw - 32px); background: var(--glaze); color: var(--ink) }
+dialog[open] { animation: rise .3s var(--ease) }
+dialog::backdrop { background: #0d1d52cc }
+form { display: grid; gap: 16px } dialog h2 { font-size: 32px }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px } legend { padding: 0 0 6px; font-weight: 700 }
+fieldset button { flex: 1 1 auto; background: var(--pale) }
+fieldset button:hover:not(:disabled) { background: #bfe0e6 }
+fieldset button[aria-pressed=true], fieldset button[aria-pressed=true]:hover:not(:disabled) { background: var(--cobalt); color: #fff }
+dialog :focus-visible { outline-color: var(--coral) }
+.end { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.end .quiet { box-shadow: inset 0 0 0 1.5px var(--ink) } .end .quiet:hover { background: var(--pale) }
+
+@media (max-width: 860px) {
+  main { --side: min(100vw - 32px, 640px); grid-template: "head" auto "table" auto "panel" auto / var(--side); gap: 10px; align-content: start }
+  header { display: flex; justify-content: space-between; align-items: end; gap: 16px }
+  h1 { font-size: 36px } .status { text-align: right; margin: 0 } .status strong { font-size: 22px }
+  aside { margin-top: 12px } .moves { flex: none }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px) } }
+@keyframes appear { from { opacity: 0 } }
+@keyframes tile { from { opacity: 0; transform: scale(.6) rotate(-8deg) } }
+@keyframes wave { 40% { transform: scale(.78) rotate(6deg) } }
+@keyframes slide { 50% { transform: scale(1.12) } }
+@keyframes hop { 45% { transform: translateY(-42%) scale(1.18) } 88% { transform: scale(1.06, .92) } }
+@keyframes fall { 70% { transform: rotate(94deg) } 85% { transform: rotate(84deg) } to { transform: rotate(90deg) } }
+@keyframes pulse { from { opacity: .45 } }
+@keyframes shard { from { opacity: 1; transform: rotate(var(--a)) translateX(0) } to { opacity: 0; transform: rotate(var(--a)) translateX(calc(var(--r) * 5)) rotate(200deg) scale(.4) } }
+@keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes rain { from { transform: translateY(0) } to { transform: translateY(4600%) rotate(720deg) } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  .rain, .boom { display: none }
+  .fall { transform: rotate(90deg) }
+}

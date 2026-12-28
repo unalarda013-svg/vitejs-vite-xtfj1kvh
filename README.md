@@ -71,3 +71,8 @@ export default defineConfig([
   },
 ])
 ```
+
+## Satranç
+
+`npm run dev` sonrası `/satranc.html` adresinde açılır. Kaynak: `src/satranc/`.
+Bilgisayara karşı (dört seviye) ya da aynı ekranda iki kişi oynanır.
