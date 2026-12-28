@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çırpım matcha kafe</title>
+<meta name="claude:search" content="Hayali bir matcha kafesi için örnek web sitesi. Ziyaretçi içecek seçince bardak yeniden dolar ve sayfanın rengi değişir; menüden sipariş hazırlar, bir kasede matcha çırpar. Canlı renkli, animasyonlu, tek sayfalık kafe sitesi ve menü.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1c2e14;--leaf:#2f5320;--milk:#fffdf5;--pink:#ff5d83;--g:#bcd977;--a:#7da83a;--b:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--g);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background .8s}
+h1,h2,h3,.logo{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,68px);text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,48px)}
+h3{font-size:22px}
+p{margin:0;max-width:60ch}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(44px,6vw,80px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.note{background:var(--ink);color:var(--milk);text-align:center;font-size:14px;padding:8px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1240px;margin:auto}
+nav div{display:flex;gap:4px}
+nav div a{padding:11px 10px;font-weight:600;text-decoration:none}
+nav div a:hover{text-decoration:underline}
+.logo{font-size:30px}
+
+header{padding:16px max(5vw,16px) 0;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;max-width:1240px;margin:auto}
+.copy{display:grid;gap:20px;padding-block:24px 48px}
+.go{display:inline-flex;align-items:center;justify-self:start;background:var(--ink);color:var(--milk);font-weight:700;border-radius:99px;padding:12px 26px;text-decoration:none;transition:transform .2s}
+.go:hover{transform:translateY(-3px)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{background:#ffffff80;border-radius:99px;padding:8px 16px;font-weight:600}
+.pick button[aria-pressed=true]{background:var(--milk);box-shadow:inset 0 0 0 3px var(--ink)}
+.glass{display:block;width:100%;max-height:min(78vh,680px);overflow:visible}
+.halo{fill:#ffffff59}
+.top{fill:var(--a)}.low{fill:var(--b)}
+.wave{animation:slide 5s linear infinite}
+.wave.two{animation-duration:8s;animation-direction:reverse;opacity:.55}
+.pour .liq{animation:rise 1.7s cubic-bezier(.3,.7,.3,1) both}
+.stream{fill:var(--a);transform-origin:200px 0;transform:scaleY(0)}
+.pour .stream{animation:stream 1.7s ease-in both}
+.ice{animation:bob 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ice:nth-child(2){animation-delay:-1.2s}.ice:nth-child(3){animation-delay:-2.3s}
+.pour .cubes{animation:drop 1.1s .7s cubic-bezier(.3,1.5,.5,1) both}
+.leaf{animation:drift 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.leaf:nth-child(2){animation-delay:-2s}.leaf:nth-child(3){animation-delay:-4s}.leaf:nth-child(4){animation-delay:-5.5s}
+@keyframes slide{to{transform:translateX(-240px)}}
+@keyframes rise{from{transform:translateY(420px)}}
+@keyframes stream{0%{transform:scaleY(0)}15%,75%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes drop{from{transform:translateY(-190px);opacity:0}}
+@keyframes bob{50%{transform:translateY(9px) rotate(5deg)}}
+@keyframes drift{50%{transform:translateY(-22px) rotate(24deg)}}
+
+#menu{background:var(--milk)}
+.shop{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:52px minmax(0,1fr) auto 48px;gap:14px;align-items:center;padding:14px 0;border-bottom:2px solid #1c2e141f}
+.list svg{width:52px;height:64px;transition:transform .3s}
+.list li:hover svg{transform:rotate(-8deg) scale(1.1)}
+.list p{font-size:15px}
+.price{font-weight:700;font-size:18px;white-space:nowrap}
+.add{width:48px;height:48px;border-radius:50%;background:var(--pink);font-size:26px;font-weight:700;line-height:1;transition:transform .2s}
+.add:hover{transform:rotate(90deg)}
+.cart{background:var(--g);border-radius:28px;padding:26px;position:sticky;top:16px;transition:background .8s}
+.cart ul{list-style:none;padding:0;margin:14px 0}
+.cart li{display:flex;align-items:center;gap:8px;font-weight:600}
+.cart li span:first-child{flex:1}
+.cart li button{width:44px;background:none;font-size:22px;font-weight:700}
+.sum{display:flex;justify-content:space-between;font-weight:700;font-size:22px;border-top:2px solid var(--ink);padding-top:12px;margin-bottom:16px}
+.cart .go{width:100%;justify-content:center}
+.cart .go:disabled{opacity:.45;cursor:default;transform:none}
+#msg{white-space:pre-line;background:var(--milk);border-radius:18px 18px 18px 4px;padding:14px 16px;margin-top:14px;font-size:15px}
+
+#cirp{background:var(--leaf);color:var(--milk)}
+#cirp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+#cirp .txt{display:grid;gap:18px}
+#cirp .go{background:var(--pink);color:var(--ink)}
+#cirp :focus-visible{outline-color:var(--milk)}
+#bowl{width:100%;max-width:440px;margin:auto;display:block;touch-action:pan-y;cursor:grab}
+.meter{height:18px;border-radius:99px;background:#ffffff2e;overflow:hidden;max-width:420px}
+.meter i{display:block;height:100%;width:0;background:#cfe88f;border-radius:99px;transition:width .2s}
+footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+footer h2{grid-column:1/-1}
+footer p{margin-top:6px}
+@media(max-width:640px){
+ .hero{grid-template-columns:minmax(0,1fr);gap:0}
+ .copy{padding-block:18px 8px;gap:16px}
+ .pick{flex-wrap:nowrap;overflow-x:auto;margin-inline:-5vw;padding:4px 5vw}.pick button{flex:none}
+ .glass{max-height:430px}
+ .shop,#cirp .in,footer .in{grid-template-columns:minmax(0,1fr)}
+ .cart{position:static}
+ .list li{grid-template-columns:40px minmax(0,1fr) auto 44px;gap:10px}
+ .list svg{width:40px}.add{width:44px;height:44px}
+ nav div a{padding-inline:6px;font-size:15px}.logo{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="note">Örnek çalışma: kafe, fiyatlar ve saatler hayalidir.</div>
+<header>
+  <nav aria-label="Ana menü"><span class="logo">Çırpım</span><div><a href="#menu">Menü</a><a href="#cirp">Çırp</a><a href="#yer">Bize gel</a></div></nav>
+  <div class="hero">
+    <div class="copy">
+      <h1 id="name">Matcha latte</h1>
+      <p id="desc">Taze çırpılmış matcha, soğuk süt ve bol buz.</p>
+      <div class="pick" id="pick" role="group" aria-label="İçecek seç"></div>
+      <a class="go" href="#menu">Menüye bak</a>
+    </div>
+    <svg class="glass pour" id="glass" viewBox="0 0 400 580" role="img" aria-label="İçinde buzlar yüzen, dolan bir bardak">
+      <defs>
+        <clipPath id="cup"><path d="M88 100 122 510Q124 532 146 532H254Q276 532 278 510L312 100Z"/></clipPath>
+        <linearGradient id="mix" x2="0" y2="1"><stop stop-color="var(--a)"/><stop offset="1" stop-color="var(--b)"/></linearGradient>
+      </defs>
+      <circle class="halo" cx="200" cy="320" r="236"/>
+      <g fill="#4d7c2a">
+        <g class="leaf"><path d="M20 190q30-46 66-32-8 44-66 32Z"/><path d="M20 190q30-20 66-32-8 44-66 32Z" fill="#355c1d"/></g>
+        <g class="leaf"><path d="M330 90q50-16 62 20-38 24-62-20Z"/><path d="M330 90q34 14 62 20-38 24-62-20Z" fill="#355c1d"/></g>
+        <g class="leaf"><path d="M334 400q28-40 58-22-12 38-58 22Z"/><path d="M334 400q30-14 58-22-12 38-58 22Z" fill="#355c1d"/></g>
+        <g class="leaf"><path d="M12 440q44-20 58 12-32 24-58-12Z"/><path d="M12 440q30 10 58 12-32 24-58-12Z" fill="#355c1d"/></g>
+      </g>
+      <path d="M130 536H350Q400 548 340 556H150Z" fill="var(--ink)" opacity=".18"/>
+      <path d="M88 100 122 510Q124 532 146 532H254Q276 532 278 510L312 100Z" fill="#ffffff73"/>
+      <path d="M244 14 262 10 226 500H208Z" fill="var(--pink)"/><path d="M256 11 262 10 226 500H220Z" fill="#c93459"/>
+      <g clip-path="url(#cup)">
+        <rect class="stream" x="172" y="0" width="22" height="520" rx="11"/>
+        <g class="liq">
+          <path class="wave two top" d="M60 172q30-18 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V260H60Z"/>
+          <path class="wave top" d="M60 180q30-18 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V270H60Z"/>
+          <rect class="top" x="60" y="260" width="280" height="50"/>
+          <rect x="60" y="308" width="280" height="112" fill="url(#mix)"/>
+          <rect class="low" x="60" y="418" width="280" height="130"/>
+        </g>
+        <g class="cubes" stroke="#fff" stroke-width="3" fill="#ffffff80">
+          <rect class="ice" x="112" y="158" width="62" height="62" rx="13"/>
+          <rect class="ice" x="182" y="172" width="58" height="58" rx="13"/>
+          <rect class="ice" x="236" y="152" width="54" height="54" rx="13"/>
+        </g>
+        <path d="M108 100 138 532H160L132 100Z" fill="#fff" opacity=".35"/>
+        <path d="M290 100 258 532H290L320 100Z" fill="var(--ink)" opacity=".1"/>
+      </g>
+      <path d="M88 100 122 510Q124 532 146 532H254Q276 532 278 510L312 100" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+<main>
+  <section class="band" id="menu"><div class="in">
+    <h2>Menü</h2>
+    <div class="shop">
+      <ul class="list" id="list"></ul>
+      <aside class="cart" aria-label="Siparişin">
+        <h3>Siparişin</h3>
+        <ul id="cart"></ul>
+        <div class="sum"><span>Toplam</span><span id="sum">0 TL</span></div>
+        <button class="go" id="send" disabled>WhatsApp mesajını hazırla</button>
+        <p id="msg" role="status" hidden></p>
+      </aside>
+    </div>
+  </div></section>
+  <section class="band" id="cirp"><div class="in">
+    <div class="txt">
+      <h2>Kendi matchanı çırp</h2>
+      <p>Çırpıcıyı kasenin içinde gezdir ya da düğmeye bas. Köpük yükseldikçe renk açılır.</p>
+      <div class="meter"><i id="bar"></i></div>
+      <p id="state" role="status">Kase seni bekliyor.</p>
+      <button class="go" id="whisk">Çırp</button>
+    </div>
+    <svg id="bowl" viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="212" cy="222" rx="180" ry="172" fill="#1c2e14" opacity=".45"/>
+      <circle cx="200" cy="200" r="180" fill="#f3e9d6"/><circle cx="200" cy="200" r="158" fill="#d3c3a4"/>
+      <circle cx="200" cy="204" r="146" fill="#5f8a2b"/>
+      <circle id="foam" cx="200" cy="204" r="146" fill="#c3df83" opacity="0"/>
+      <g id="bub" fill="#eaf6c8"></g>
+      <g id="tool"><circle r="44" fill="#b98d4f"/><g id="tines" stroke="#f0d49b" stroke-width="5" stroke-linecap="round"></g><circle r="21" fill="#e2bd7c"/><circle cx="-5" cy="-5" r="10" fill="#f0d49b"/></g>
+    </svg>
+  </div></section>
+</main>
+<footer class="band" id="yer"><div class="in">
+  <h2>Bize gel</h2>
+  <div><h3>Adres</h3><p>Kuzeykent, Kastamonu<br>Buraya kafenin açık adresi ve haritası gelir.</p></div>
+  <div><h3>Saatler</h3><p>Hafta içi 09.00–23.00<br>Hafta sonu 10.00–00.00</p></div>
+  <div><h3>İletişim</h3><p>Buraya telefon ve Instagram hesabı gelir.</p></div>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+// ad, açıklama, fiyat, üst renk, alt renk, sayfa rengi
+const D=[
+ ['Matcha latte','Taze çırpılmış matcha, soğuk süt ve bol buz.',140,'#7da83a','#fffaf0','#bcd977'],
+ ['Çilekli matcha','Altta ev yapımı çilek püresi, üstte matcha ve süt.',160,'#86b043','#f2587c','#ffb3c4'],
+ ['Mangolu matcha','Mango püresiyle tatlanan yumuşak bir matcha.',160,'#86b043','#ffb01f','#ffd97a'],
+ ['Yaban mersinli latte','Yaban mersini, vanilya ve soğuk süt.',150,'#fff6fb','#7a62c9','#cbbff5'],
+ ['Karamelli buzlu latte','Çift espresso, süt ve karamel.',130,'#8a5429','#fff1dc','#efc795'],
+ ['Hibiskus limonata','Soğuk demlenmiş hibiskus, limon ve nane. Kafeinsiz.',110,'#e33560','#ff9f6b','#ffb9a3']
+];
+let cart={},foam=0,cur=0;
+$('pick').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-pressed="${!i}">${d[0]}</button>`).join('');
+$('list').innerHTML=D.map((d,i)=>`<li><svg viewBox="0 0 52 64" aria-hidden="true"><path d="M8 10 13 60H39L44 10Z" fill="${d[5]}"/><path d="M10 20 12 40H40L42 20Z" fill="${d[3]}"/><path d="M12 38 14 58H38L40 38Z" fill="${d[4]}"/><path d="M30 2h5l-4 34h-4Z" fill="#ff5d83"/><path d="M8 10 13 60H39L44 10" fill="none" stroke="#1c2e14" stroke-width="2.5" stroke-linejoin="round"/></svg><div><h3>${d[0]}</h3><p>${d[1]}</p></div><span class="price">${d[2]} TL</span><button class="add" data-i="${i}" aria-label="${d[0]} ekle">+</button></li>`).join('');
+
+const show=i=>{
+ cur=i;const d=D[i],r=document.documentElement.style,g=$('glass');
+ $('name').textContent=d[0];$('desc').textContent=d[1];
+ r.setProperty('--a',d[3]);r.setProperty('--b',d[4]);r.setProperty('--g',d[5]);
+ for(const b of $('pick').children)b.setAttribute('aria-pressed',+b.dataset.i===i);
+ g.classList.remove('pour');void g.getBoundingClientRect();g.classList.add('pour');
+};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+
+const total=()=>Object.entries(cart).reduce((s,[i,n])=>s+D[i][2]*n,0);
+const draw=()=>{
+ const k=Object.entries(cart).filter(x=>x[1]>0);
+ $('cart').innerHTML=k.map(([i,n])=>`<li><span>${D[i][0]}</span><button data-i="${i}" data-s="-1" aria-label="${D[i][0]} azalt">−</button><span>${n}</span><button data-i="${i}" data-s="1" aria-label="${D[i][0]} artır">+</button></li>`).join('')||'<li>Artıya basıp içecek ekle.</li>';
+ $('sum').textContent=total()+' TL';$('send').disabled=!k.length;$('msg').hidden=true;
+};
+const add=(i,s)=>{cart[i]=Math.max(0,(cart[i]||0)+s);draw()};
+$('list').onclick=e=>{const b=e.target.closest('.add');if(b)add(b.dataset.i,1)};
+$('cart').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{i,s}=b.dataset;add(i,+s);($('cart').querySelector(`[data-i="${i}"][data-s="${s}"]`)||$('send')).focus()};
+// Gerçek sitede bu metin kafenin numarasıyla wa.me bağlantısına verilir.
+$('send').onclick=()=>{
+ $('msg').textContent='Merhaba, sipariş vermek istiyorum:\n'+Object.entries(cart).filter(x=>x[1]).map(([i,n])=>`${n} x ${D[i][0]}`).join('\n')+`\nToplam: ${total()} TL\n\n(Örnek sitede mesaj gönderilmez. Gerçek sitede WhatsApp açılır.)`;
+ $('msg').hidden=false;
+};
+
+$('tines').innerHTML=Array.from({length:20},(_,i)=>`<path d="M22 0H42" transform="rotate(${i*18})"/>`).join('');
+$('bub').innerHTML=Array.from({length:46},(_,i)=>{const a=i*2.4,r=20*Math.sqrt(i);return`<circle cx="${200+r*Math.cos(a)}" cy="${204+r*Math.sin(a)}" r="${3+i%5*1.6}" opacity="0"/>`}).join('');
+let ang=0,last=null,run=0;
+const tool=(x,y)=>$('tool').setAttribute('transform',`translate(${x} ${y}) rotate(${ang*57})`);
+const level=()=>{
+ $('bar').style.width=foam+'%';$('foam').setAttribute('opacity',foam/110);
+ [...$('bub').children].forEach((c,i)=>c.setAttribute('opacity',foam>i*2.1?.85:0));
+ $('state').textContent=foam>=100?'Köpük hazır, afiyet olsun!':foam>50?'Az kaldı, köpürüyor.':foam>0?'Güzel, devam et.':'Kase seni bekliyor.';
+ $('whisk').textContent=foam>=100?'Baştan başla':'Çırp';
+};
+$('bowl').onpointermove=e=>{
+ const b=$('bowl').getBoundingClientRect();let x=(e.clientX-b.left)/b.width*400-200,y=(e.clientY-b.top)/b.height*400-204;
+ const m=Math.hypot(x,y)||1,k=Math.min(1,98/m);x=200+x*k;y=204+y*k;
+ if(last)foam=Math.min(100,foam+Math.hypot(x-last[0],y-last[1])/45);
+ last=[x,y];ang+=.12;tool(x,y);level();
+};
+$('bowl').onpointerleave=()=>last=null;
+$('whisk').onclick=()=>{
+ if(foam>=100){foam=0;return level()}
+ cancelAnimationFrame(run);const goal=Math.min(100,foam+25);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){foam=goal;return level()}
+ const step=()=>{ang+=.22;foam=Math.min(goal,foam+.5);tool(200+70*Math.cos(ang),204+70*Math.sin(ang));level();if(foam<goal)run=requestAnimationFrame(step)};step();
+};
+tool(250,170);draw();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({cart,foam,cur}));
+hot?.ready?.(d=>{if(d?.cart){cart=d.cart;foam=d.foam;draw();level();show(d.cur)}});
+}
+</script>
+</body>
+</html>
