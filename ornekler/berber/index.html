@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perçem berber</title>
+<meta name="claude:search" content="Hayali bir berber için profesyonel örnek web sitesi. Hizmet, berber, gün ve saat seçilen online randevu sistemi, saç numarası rehberi, dönen berber direği videosu ve gerçekçi görseller. Bordo, beyaz ve mavi. Erkek kuaförü sitesi, randevu sayfası.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ox:#3b0910;--red:#b0121e;--blue:#1f3c78;--pale:#dde5e8;--ink:#211315;--soft:#665a5b;--line:#21131526}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:.98;margin:0;text-wrap:balance}
+h1{font-size:clamp(50px,7vw,108px)}
+h2{font-size:clamp(42px,5.2vw,74px)}
+h3{font-size:30px}
+p{margin:0;max-width:56ch}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:700;font-size:18px;border-radius:6px;padding:14px 28px;text-decoration:none;transition:background .2s}
+.btn:hover{background:#8d0c17}
+.btn:disabled{background:#d9d3d3;color:#665a5b;cursor:default}
+.demo{background:#fff;text-align:center;font-size:14px;padding:7px 16px}
+
+header{position:relative;background:var(--ox);color:#fff}
+header :focus-visible{outline-color:#fff}
+.shot{position:relative;aspect-ratio:5/3;max-height:1100px;width:100%;overflow:hidden}
+.shot>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%}
+.shot::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#2a050bd9,#2a050b99 34%,#2a050b00 56%),linear-gradient(#2a050bb3,#2a050b00 19%)}
+header .btn{background:#fff;color:var(--ink)}header .btn:hover{background:var(--pale)}
+nav{position:absolute;z-index:3;inset:0 0 auto;padding:22px max(5vw,20px)}
+nav .in{display:flex;align-items:center;gap:32px}
+.logo{font-size:38px;text-decoration:none}
+nav a:not(.logo){font-weight:600;text-decoration:none;padding:10px 0}
+nav a:not(.logo):hover{text-decoration:underline}
+nav .tel{margin-left:auto}
+.copy{position:absolute;z-index:2;left:max(5vw,20px);top:19%;width:min(50%,640px);display:grid;gap:clamp(12px,1.7vw,24px);justify-items:start}
+@media(min-width:1378px){.copy{left:calc(50% - 620px)}}
+.copy p{font-size:clamp(17px,1.45vw,21px);max-width:36ch}
+.next{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.next span{font-weight:600}
+
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.svc{display:block;text-align:left;position:relative}
+.svc .ph{overflow:hidden;aspect-ratio:5/6}
+.svc img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.svc:hover img{transform:scale(1.045)}
+.svc .tx{padding:20px 20px 34px;display:grid;gap:6px}
+.svc:first-child .tx{padding-left:max(5vw,20px)}
+.svc .meta{font-weight:700}
+.svc .st{color:var(--red);font-weight:700}
+.svc[aria-pressed=true] .ph::after{content:"Eklendi";position:absolute;top:16px;right:16px;background:#fff;color:var(--ink);font-weight:700;border-radius:6px;padding:6px 14px}
+.lead{display:flex;justify-content:space-between;align-items:end;gap:16px 48px;flex-wrap:wrap}
+.lead p{max-width:44ch;color:var(--soft)}
+
+#randevu{background:var(--pale)}
+.book{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
+.step{border:0;margin:0;padding:0 0 34px}
+.step legend,.sum h3{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:30px;line-height:1;padding:0;margin-bottom:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.o{background:#fff;border-radius:6px;padding:10px 16px;font-weight:600;text-align:left;box-shadow:inset 0 0 0 1px #21131530;transition:background .15s}
+.o small{display:block;font-weight:500;font-size:15px;color:var(--soft)}
+.o:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--ink)}
+.o[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}
+.o[aria-pressed=true] small{color:#dbe3f3}
+.o:disabled{background:none;color:#75696a;text-decoration:line-through;cursor:default;box-shadow:inset 0 0 0 1px #2113151c}
+#days{flex-wrap:nowrap;overflow-x:auto;padding:4px;margin:-4px;scroll-snap-type:x proximity}
+#days .o{flex:0 0 78px;text-align:center;padding:10px 4px;scroll-snap-align:start}
+#days b{display:block;font-size:25px;line-height:1.15}
+#days .o:disabled{text-decoration:none}
+.times{display:grid;gap:14px}
+.times h4{margin:0 0 6px;font-size:16px;font-weight:600;color:var(--soft)}
+.times .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}
+.times .o{text-align:center;padding:10px 4px}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:600;display:grid;gap:6px;align-content:start}
+input:not([type=range]){font:inherit;font-size:17px;border:1px solid #21131555;border-radius:6px;padding:12px 14px;background:#fff;color:var(--ink);width:100%}
+.err{color:#a00f1a;font-size:15px;font-weight:600;min-height:23px}
+.sum{background:#fff;border-radius:8px;padding:26px;position:sticky;top:20px;display:grid;gap:14px}
+.sum h3{margin:0}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum li,.tot{display:flex;justify-content:space-between;gap:12px;padding:7px 0}
+.sum li b{font-weight:600;text-align:right}
+.tot{border-top:2px solid var(--ink);font-weight:700;font-size:22px;padding-top:12px}
+.sum p{font-size:15px;color:var(--soft)}
+.done{background:#fff;border-radius:8px;overflow:hidden;margin-top:36px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);animation:in .5s cubic-bezier(.2,.7,.2,1)}
+.done .l{padding:clamp(24px,4vw,48px);display:grid;gap:16px;justify-items:start}
+.done .big{font-size:clamp(40px,5vw,68px)}
+.done img{width:100%;height:100%;object-fit:cover}
+.acts{display:flex;gap:12px 24px;flex-wrap:wrap}
+.lnk{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+
+#numara{background:var(--blue);color:#fff}
+#numara :focus-visible{outline-color:#fff}
+.num{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.num .l{display:grid;gap:18px;justify-items:start}
+.num .val{display:flex;align-items:baseline;gap:16px}
+.num .val .big{font-size:clamp(88px,11vw,150px)}
+.num .val span{font-size:22px;font-weight:600}
+#hair{width:100%;height:clamp(280px,34vw,440px);display:block;background:#eef2f3;border-radius:8px}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#ffffff66}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#ffffff66}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;background:#fff;border:9px solid var(--red)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:9px solid var(--red)}
+.tk{display:flex;justify-content:space-between;padding:0 12px;width:100%;font-weight:600;margin-top:-12px}
+
+.visit{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px clamp(24px,5vw,72px)}
+.visit h3{margin-bottom:12px}
+.open{display:inline-block;margin-top:18px;font-weight:700;background:var(--pale);border-radius:6px;padding:8px 14px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 16px}dd{margin:0;font-weight:700}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px clamp(24px,5vw,72px);margin-top:clamp(56px,7vw,96px)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1.1;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;color:var(--soft)}
+footer{background:var(--ox);color:#fff;padding:36px max(5vw,20px)}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px}
+#bar{display:none}
+
+@media(max-width:860px){
+ .shot{aspect-ratio:auto;height:min(54svh,520px)}
+ .shot>*{object-position:80% 60%}.shot::after{background:linear-gradient(#2a050bcc,#2a050b00 26%)}
+ .copy{position:static;width:auto;padding:26px 20px 34px;gap:14px}
+ nav{padding-block:12px}nav a:not(.logo):not(.tel){display:none}
+ .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .svc .tx,.svc:first-child .tx{padding:14px 16px 28px 20px}
+ .svc h3{font-size:27px}
+ .book,.num,.faq{grid-template-columns:minmax(0,1fr)}
+ .sum{position:static}
+ .visit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.visit>:first-child{grid-column:1/-1}
+ #bar{display:flex;position:fixed;z-index:5;inset:auto 0 0;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -1px 0 var(--line);align-items:center;justify-content:space-between;gap:14px;transition:transform .3s,visibility .3s}
+ #bar.off{transform:translateY(110%);visibility:hidden}#bar span{font-weight:600;line-height:1.25;font-size:15px}
+ #bar .btn{padding:11px 22px;white-space:nowrap}
+ footer{padding-bottom:100px}
+}
+@media(max-width:560px){.flds,.visit,.done{grid-template-columns:minmax(0,1fr)}.done img{max-height:260px}.svc p{font-size:15px;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo">Örnek çalışma: berber, isimler, fiyatlar ve saatler hayalidir.</div>
+<header id="top">
+  <nav aria-label="Ana menü"><div class="in"><a class="logo" href="#top">Perçem</a><a href="#hizmet">Hizmetler</a><a href="#numara">Kaç numara?</a><a href="#yer">Bize gel</a><a class="tel" href="#randevu">Randevu al</a></div></nav>
+  <div class="shot" id="shot"><img src="img/hero.webp" width="1920" height="1152" alt="Bordo fayanslı duvar önünde berber direği, tıraş fırçası, köpük kasesi, ustura ve kolonya"></div>
+  <div class="copy">
+    <h1>Saatini seç, sıra bekleme</h1>
+    <p>Kuzeykent’te saç, sakal ve ustura tıraşı. Randevun bir dakikada hazır.</p>
+    <div class="next"><a class="btn" href="#randevu" id="go">Randevu al</a><span id="near"></span></div>
+  </div>
+</header>
+<main>
+<section id="hizmet">
+  <div class="band" style="padding-bottom:36px"><div class="in lead"><h2>Ne yaptırmak istersin?</h2><p>Birden fazla seçebilirsin. Süreyi ve fiyatı biz toplarız.</p></div></div>
+  <div class="four" id="four"></div>
+</section>
+<section class="band" id="randevu"><div class="in">
+  <h2>Randevu al</h2>
+  <div class="book" id="book">
+    <form id="form" novalidate>
+      <fieldset class="step"><legend>Hizmet</legend><div class="opts" id="svcs"></div></fieldset>
+      <fieldset class="step"><legend>Berber</legend><div class="opts" id="staff"></div></fieldset>
+      <fieldset class="step"><legend>Gün</legend><div class="opts" id="days"></div></fieldset>
+      <fieldset class="step"><legend>Saat</legend><div class="times" id="times"></div></fieldset>
+      <fieldset class="step" style="padding:0"><legend>Bilgilerin</legend><div class="flds">
+        <label for="ad">Ad soyad<input id="ad" name="ad" autocomplete="name" aria-describedby="ade"><span class="err" id="ade"></span></label>
+        <label for="tel">Cep telefonu<input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="05xx xxx xx xx" aria-describedby="tele"><span class="err" id="tele"></span></label>
+      </div></fieldset>
+    </form>
+    <aside class="sum" aria-label="Randevu özeti"><h3>Özet</h3><ul id="sl"></ul><div class="tot"><span>Toplam</span><span id="tot"></span></div><button class="btn" id="ok" form="form"></button><p>Ödeme dükkânda. İptal ve değişiklik ücretsiz.</p></aside>
+  </div>
+  <div id="done" role="status" hidden></div>
+</div></section>
+<section class="band" id="numara"><div class="in num">
+  <div class="l"><h2>Kaç numara olsun?</h2><p>Kaydır, saçın ne kadar kalacağını milimetresiyle gör.</p>
+    <div class="val"><b class="big" id="nv">3</b><span id="mm"></span></div>
+    <input type="range" id="nr" min="0" max="8" step="1" value="3" aria-label="Makine numarası"><div class="tk" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span></div>
+    <p id="nd"></p><button class="btn" id="nb"></button></div>
+  <canvas id="hair" role="img" aria-label="Seçilen numarada saç uzunluğu"></canvas>
+</div></section>
+<section class="band" id="yer"><div class="in">
+  <div class="visit">
+    <div><h2>Kuzeykent’teyiz</h2><span class="open" id="open"></span></div>
+    <div><h3>Saatler</h3><dl><dt>Pazartesi – Cumartesi</dt><dd>09.30–20.30</dd><dt>Pazar</dt><dd>Kapalı</dd></dl></div>
+    <div><h3>Adres ve iletişim</h3><p>Kuzeykent, Kastamonu<br>Açık adres, harita, telefon ve Instagram hesabı burada yer alır.</p></div>
+  </div>
+  <div class="faq"><h2>Merak edilenler</h2><div>
+    <details open><summary>Randevusuz gelebilir miyim?</summary><p>Gelebilirsin. Boş koltuk varsa hemen alırız, yoksa önce randevulu müşteriler oturur.</p></details>
+    <details><summary>Geç kalırsam ne olur?</summary><p>10 dakikaya kadar bekleriz. Daha geç kalacaksan randevunu başka saate al.</p></details>
+    <details><summary>Çocuk saçı kesiyor musunuz?</summary><p>Evet. Randevu alırken “Çocuk saç kesimi”ni seç.</p></details>
+  </div></div>
+</div></section>
+</main>
+<footer><div class="in"><span class="logo">Perçem</span><span>Görseller bilgisayarda hazırlanmış temsili görsellerdir.</span></div></footer>
+<div id="bar" class="off"><span id="bt"></span><a class="btn" href="#randevu">Randevu al</a></div>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// kimlik, ad, açıklama, dakika, fiyat, görsel, grup (aynı gruptan tek seçim)
+const S=[
+ ['sac','Saç kesimi','Makas ve tarakla, yıkama dahil.',30,350,'sac','k'],
+ ['sakal','Ustura tıraşı','Sıcak köpük, ustura, soğuk havlu.',30,250,'sakal',''],
+ ['bakim','Havlu ve bakım','Sıcak havlu, yüz temizliği, kolonya.',30,200,'bakim',''],
+ ['makine','Makine kesimi','Tek numara ya da kademeli geçiş.',30,250,'makine','k'],
+ ['cocuk','Çocuk saç kesimi','12 yaşına kadar.',30,250,'','k'],
+ ['kas','Kaş düzeltme','',10,80,'','']
+];
+const B=['Emre','Kaan','Mert'],OPEN=570,CLOSE=1230;
+const NUM=[[.5,'Ten iyice belli olur, neredeyse kazınmış gibi.'],[3,'Çok kısa. Ten hafifçe görünür, yanlar için sık seçilir.'],[6,'Kısa ve düzgün. Fırça gibi durur, bakım istemez.'],[10,'En dengeli boy. Kafa derisi pek görünmez.'],[13,'Elle hafifçe yatırılabilir, üst için uygundur.'],[16,'Yumuşak durur, yön vermeye başlar.'],[19,'Dolgun görünür, yanlarla kademe ister.'],[22,'Parmakla şekil verilebilir.'],[25,'Makineyle bırakılan en uzun boy. Daha uzunu makas işidir.']];
+const st={s:['sac'],b:-1,d:null,t:null,n:null};
+const f2=n=>String(n).padStart(2,'0'),hm=m=>f2(m/60|0)+'.'+f2(m%60);
+const now=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:Date.UTC(p.year,p.month-1,p.day),m:p.hour*60+ +p.minute}};
+const day=(t,o)=>new Intl.DateTimeFormat('tr-TR',{timeZone:'UTC',...o}).format(t);
+const DAY=864e5,today=now().d,days=Array.from({length:14},(_,i)=>today+i*DAY),sunday=t=>new Date(t).getUTCDay()===0;
+const get=i=>S.find(x=>x[0]===i),mins=()=>st.s.reduce((a,i)=>a+get(i)[3],0),cost=()=>st.s.reduce((a,i)=>a+get(i)[4],0);
+// Örnek doluluk. Gerçek sitede bu bilgi dükkânın takviminden gelir.
+const busy=(d,b,m)=>{let h=(d/DAY|0)*73856093^(b+1)*19349663^m*83492791;h=Math.imul(h^h>>>15,2246822519);h^=h>>>13;return(h>>>0)%100<27};
+const free=(d,b,m)=>{
+ const n=Math.max(1,Math.ceil(mins()/30)),c=now();
+ if(sunday(d)||m+n*30>CLOSE||(d===c.d&&m<c.m+15)||d<c.d)return -1;
+ for(const x of b<0?[0,1,2]:[b]){let ok=true;for(let k=0;k<n;k++)if(busy(d,x,m+k*30))ok=false;if(ok)return x}
+ return -1;
+};
+const slots=[];for(let m=OPEN;m<CLOSE;m+=30)slots.push(m);
+const nearest=()=>{for(const d of days)for(const m of slots){const b=free(d,-1,m);if(b>=0)return{d,m,b}}};
+const dn=d=>d===today?'bugün':d===today+DAY?'yarın':day(d,{weekday:'long'});
+
+const toggle=i=>{
+ const x=get(i);
+ if(st.s.includes(i))st.s=st.s.filter(y=>y!==i);
+ else st.s=st.s.filter(y=>!x[6]||get(y)[6]!==x[6]).concat(i);
+ if(!st.s.includes('makine'))st.n=null;
+ draw();
+};
+$('four').innerHTML=S.slice(0,4).map(x=>`<button class="svc" data-i="${x[0]}"><div class="ph"><img src="img/${x[5]}.webp" width="960" height="1152" alt="" loading="lazy"></div><div class="tx"><h3>${x[1]}</h3><p>${x[2]}</p><span class="meta">${x[4]} TL, ${x[3]} dk</span><span class="st"></span></div></button>`).join('');
+$('svcs').innerHTML=S.map(x=>`<button type="button" class="o" data-i="${x[0]}">${x[1]}<small>${x[4]} TL, ${x[3]} dk</small></button>`).join('');
+$('staff').innerHTML=['Fark etmez',...B].map((x,i)=>`<button type="button" class="o" data-i="${i-1}">${x}</button>`).join('');
+$('days').innerHTML=days.map(d=>`<button type="button" class="o" data-d="${d}" ${sunday(d)?'disabled':''} aria-label="${day(d,{weekday:'long',day:'numeric',month:'long'})}${sunday(d)?', kapalı':''}">${d===today?'Bugün':day(d,{weekday:'short'})}<b>${day(d,{day:'numeric'})}</b><small>${sunday(d)?'Kapalı':day(d,{month:'short'})}</small></button>`).join('');
+
+const draw=()=>{
+ if(st.t!==null&&free(st.d,st.b,st.t)<0)st.t=null;
+ for(const b of document.querySelectorAll('#four [data-i],#svcs [data-i]')){const on=st.s.includes(b.dataset.i);b.setAttribute('aria-pressed',on);const s=b.querySelector('.st');if(s)s.textContent=on?'Çıkar':'Randevuya ekle'}
+ for(const b of $('staff').children)b.setAttribute('aria-pressed',+b.dataset.i===st.b);
+ for(const b of $('days').children)b.setAttribute('aria-pressed',+b.dataset.d===st.d);
+ $('times').innerHTML=[['Sabah',0,720],['Öğleden sonra',720,1020],['Akşam',1020,1440]].map(([n,a,z])=>`<div><h4>${n}</h4><div class="opts">${slots.filter(m=>m>=a&&m<z).map(m=>`<button type="button" class="o" data-m="${m}" aria-pressed="${st.t===m}" ${free(st.d,st.b,m)<0?'disabled':''}>${hm(m)}</button>`).join('')}</div></div>`).join('');
+ const w=st.t===null?-1:free(st.d,st.b,st.t);
+ $('sl').innerHTML=st.s.map(i=>`<li><span>${get(i)[1]}${i==='makine'&&st.n!==null?`, ${st.n} numara`:''}</span><b>${get(i)[4]} TL</b></li>`).join('')+`<li><span>Berber</span><b>${w>=0?B[w]:st.b<0?'Fark etmez':B[st.b]}</b></li><li><span>Zaman</span><b>${day(st.d,{day:'numeric',month:'long',weekday:'short'})}${st.t===null?'':', '+hm(st.t)}</b></li><li><span>Süre</span><b>${mins()} dk</b></li>`;
+ $('tot').textContent=cost()+' TL';
+ $('ok').disabled=!st.s.length||st.t===null;$('ok').textContent=!st.s.length?'Hizmet seç':st.t===null?'Saat seç':'Randevuyu onayla';
+};
+$('four').onclick=$('svcs').onclick=e=>{const b=e.target.closest('[data-i]');if(b)toggle(b.dataset.i)};
+$('staff').onclick=e=>{const b=e.target.closest('[data-i]');if(b){st.b=+b.dataset.i;draw()}};
+$('days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){st.d=+b.dataset.d;st.t=null;draw()}};
+$('times').onclick=e=>{const b=e.target.closest('[data-m]');if(b){st.t=+b.dataset.m;draw();$('times').querySelector(`[data-m="${st.t}"]`).focus()}};
+
+const KEY='percem-randevu',digits=v=>v.replace(/\D/g,'').replace(/^90/,'').replace(/^0/,'');
+const check=()=>{
+ const a=$('ad').value.trim().length>1,t=/^5\d{9}$/.test(digits($('tel').value));
+ $('ade').textContent=a?'':'Adını yaz.';$('tele').textContent=t?'':'Numarayı 05xx ile başlayacak şekilde yaz.';
+ $('ad').setAttribute('aria-invalid',!a);$('tel').setAttribute('aria-invalid',!t);
+ if(!a)$('ad').focus();else if(!t)$('tel').focus();return a&&t;
+};
+const card=r=>{
+ $('book').hidden=!!r;$('book').style.display=r?'none':'';$('done').hidden=!r;if(!r)return;
+ $('done').innerHTML='<div class="done"><div class="l"><p id="hi" style="font-weight:700"></p><div class="big" id="wh"></div><p id="wt"></p><p style="color:var(--soft)">Bu bir örnek site, gerçek randevu oluşmadı. Gerçek sitede onay ve hatırlatma mesajı telefonuna gelir.</p><div class="acts"><button class="btn" id="chg">Saati değiştir</button><button class="lnk" id="can">İptal et</button></div></div><img alt="" id="di"></div>';
+ $('hi').textContent=`${r.ad.split(' ')[0]}, koltuğun ayrıldı`;$('wh').textContent=`${day(r.d,{day:'numeric',month:'long',weekday:'long'})}, ${hm(r.t)}`;
+ $('wt').textContent=`${r.s.map(i=>get(i)[1]+(i==='makine'&&r.n!==null?` (${r.n} numara)`:'')).join(', ')}. Berberin ${B[r.w]}. ${r.m} dakika, ${r.c} TL.`;
+ $('di').src=`img/${r.s.map(i=>get(i)[5]).find(Boolean)||'sac'}.webp`;
+ const back=()=>{try{localStorage.removeItem(KEY)}catch{}card(null);draw();$('randevu').scrollIntoView()};
+ $('chg').onclick=()=>{Object.assign(st,{s:r.s,b:r.b,d:r.d,t:r.t,n:r.n});$('ad').value=r.ad;back()};
+ $('can').onclick=()=>{Object.assign(st,{s:['sac'],b:-1,t:null,n:null});back()};
+};
+$('form').onsubmit=e=>{
+ e.preventDefault();draw();if($('ok').disabled||!check())return;
+ const r={s:st.s,b:st.b,d:st.d,t:st.t,n:st.n,w:free(st.d,st.b,st.t),m:mins(),c:cost(),ad:$('ad').value.trim()};
+ try{localStorage.setItem(KEY,JSON.stringify(r))}catch{}
+ card(r);$('randevu').scrollIntoView();
+};
+for(const i of['ad','tel'])$(i).oninput=()=>{$(i+'e').textContent='';$(i).removeAttribute('aria-invalid')};
+
+// numara rehberi
+const cv=$('hair'),cx=cv.getContext('2d');let cur=10,goal=10,raf=0;
+const H=Array.from({length:3200},(_,i)=>{const r=k=>{const x=Math.sin(i*k+k)*43758.5453;return x-Math.floor(x)};return[r(12.9),r(78.2),r(37.7),r(93.9)]}).sort((a,b)=>a[1]-b[1]);
+const paint=()=>{
+ const w=cv.clientWidth,h=cv.clientHeight,q=Math.min(2,devicePixelRatio||1);cv.width=w*q;cv.height=h*q;cx.setTransform(q,0,0,q,0,0);
+ const u=h*.70/27,arc=x=>h*.80+((x/w-.5)**2)*h*.16;
+ cx.font='600 14px "Sofia Sans",sans-serif';cx.fillStyle='#4b5a63';cx.textBaseline='middle';
+ for(let m=0;m<=25;m+=5){const y=h*.84-m*u;cx.fillRect(70,y,w-70,m?.6:0);cx.fillText(m+' mm',12,y)}
+ const g=cx.createLinearGradient(0,h*.78,0,h);g.addColorStop(0,'#dcab8b');g.addColorStop(1,'#b97f60');cx.save();cx.beginPath();cx.rect(70,0,w,h);cx.clip();cx.fillStyle=g;cx.beginPath();cx.moveTo(0,h);cx.lineTo(0,arc(0));for(let x=0;x<=w;x+=8)cx.lineTo(x,arc(x));cx.lineTo(w,arc(w));cx.lineTo(w,h);cx.fill();
+ cx.lineCap='round';const L=cur*u,x0=70;
+ for(const[a,b,c,d]of H){
+  const x=x0-60+a*(w-x0+120),y=arc(x)+b*h*.07,l=L*(.86+c*.17),lean=(x/w-.42)*.32+(d-.5)*.34+Math.sin(x/41+b*3)*.07,k=l*(.10+l/h*.55)*(c*1.5-.45);
+  const mx=x+lean*l*.45,my=y-l*.58,ex=x+lean*l+k,ey=y-l;
+  cx.strokeStyle=`hsl(${16+c*10} ${20+d*16}% ${7+b*8+c*10}%)`;
+  cx.lineWidth=.75+d*.45;cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo(mx,my,ex,ey);cx.stroke();
+  cx.lineWidth=1.1+d*.5;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+(mx-x)*.6,y+(my-y)*.6);cx.stroke();
+ }
+ cx.restore();
+};
+const tick=()=>{cur+=(goal-cur)*(still?1:.16);if(Math.abs(goal-cur)<.03)cur=goal;paint();raf=cur===goal?0:requestAnimationFrame(tick)};
+const num=()=>{const n=+$('nr').value;goal=NUM[n][0];$('nv').textContent=n;$('mm').textContent=(n?NUM[n][0]:'yaklaşık 0,5')+' mm';$('nd').textContent=NUM[n][1];$('nb').textContent=`${n} numarayla randevu al`;$('nr').setAttribute('aria-valuetext',`${n} numara, ${NUM[n][0]} milimetre`);if(!raf)raf=requestAnimationFrame(tick)};
+$('nr').oninput=num;
+$('nb').onclick=()=>{if(!st.s.includes('makine'))toggle('makine');st.n=+$('nr').value;if(!$('done').hidden)card(null);draw();$('randevu').scrollIntoView()};
+const ro=new ResizeObserver(()=>paint());ro.observe(cv);
+
+const nr=nearest();
+st.d=nr?nr.d:days.find(d=>!sunday(d));
+if(nr){$('near').textContent=`En yakın boş saat: ${dn(nr.d)} ${hm(nr.m)}, ${B[nr.b]}`;$('bt').textContent=`En yakın: ${dn(nr.d)} ${hm(nr.m)}`}
+const c=now(),op=!sunday(c.d)&&c.m>=OPEN&&c.m<CLOSE;$('open').textContent=op?'Şu an açık, 20.30’a kadar':'Şu an kapalı';
+if(!still){const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,autoplay:true,playsInline:true});v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.innerHTML='<source src="img/direk.mp4" type="video/mp4"><source src="img/direk.webm" type="video/webm">';v.style.opacity=0;v.onplaying=()=>v.style.opacity=1;$('shot').append(v);v.play().catch(()=>{})}
+const vis=new Set(),io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?vis.add(e.target):vis.delete(e.target);$('bar').classList.toggle('off',vis.size>0)});io.observe($('go'));io.observe($('randevu'));
+draw();num();
+const okr=r=>r&&Array.isArray(r.s)&&r.s.length&&r.s.every(i=>get(i))&&r.d>=today&&B[r.w]&&typeof r.ad==='string';
+try{const r=JSON.parse(localStorage.getItem(KEY));if(okr(r))card(r)}catch{}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({st,ad:$('ad').value,tel:$('tel').value,nr:$('nr').value}));
+hot?.ready?.(d=>{if(d?.st&&d.st.s?.every(i=>get(i))&&d.st.d>=today){Object.assign(st,d.st);$('ad').value=d.ad||'';$('tel').value=d.tel||'';$('nr').value=d.nr;draw();num()}});
+}
+</script>
+</body>
+</html>
