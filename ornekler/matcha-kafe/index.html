@@ -34,15 +34,15 @@ header{position:relative;background:var(--wall);transition:background .9s}
 .shots video{opacity:1;transform:none;z-index:2;transition:opacity .5s}
 .shots video.off{opacity:0}
 nav{position:absolute;z-index:4;inset:0 0 auto;padding:20px max(5vw,20px)}
-nav .in{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav .in{display:flex;align-items:center;gap:36px}
 .logo{font-size:28px;text-decoration:none}
 nav .links{display:flex;gap:26px;align-items:center}
 nav .links a{font-weight:500;text-decoration:none;padding:10px 0}
 nav .links a:hover{text-decoration:underline}
-.bag{background:#ffffffb8;border-radius:8px;padding:8px 16px;font-weight:600}
+.bag{margin-left:auto;background:#ffffffb8;border-radius:8px;padding:8px 16px;font-weight:600}
 .copy{position:absolute;z-index:3;left:max(5vw,20px);top:50%;transform:translateY(-46%);width:min(47%,620px);display:grid;gap:18px}
 @media(min-width:1378px){.copy{left:calc(50% - 620px)}}
-.copy p{font-size:clamp(17px,1.4vw,20px);max-width:34ch}
+.copy p{font-size:clamp(17px,1.4vw,20px);max-width:40ch;text-wrap:balance}
 .buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .buy b{font-size:24px;font-weight:600}
 .swap{animation:in .7s cubic-bezier(.2,.7,.2,1)}
@@ -120,7 +120,7 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
  .shots{aspect-ratio:auto;height:min(60svh,560px)}
  .shots>*{object-position:88% 50%}
  .copy{position:static;transform:none;width:auto;padding:24px 20px 30px;gap:12px}
- nav{padding-block:14px}nav .links{gap:16px}nav .links a{display:none}
+ nav{padding-block:14px}nav .links{display:none}nav .logo{font-size:25px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
  .card .row{display:block}.card h3{font-size:20px}
  .visit .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.visit .in>:first-child{grid-column:1/-1}
@@ -139,7 +139,7 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
 <body>
 <div class="demo">Örnek çalışma: kafe, fiyatlar ve saatler hayalidir.</div>
 <header id="top">
-  <nav aria-label="Ana menü"><div class="in"><a class="logo" href="#top">Çırpım</a><div class="links"><a href="#menu">Menü</a><a href="#icinde">Bardağın içi</a><a href="#yer">Bize gel</a><button class="bag" id="bag">Sepet (<span id="cnt">0</span>)</button></div></div></nav>
+  <nav aria-label="Ana menü"><div class="in"><a class="logo" href="#top">Çırpım</a><div class="links"><a href="#menu">Menü</a><a href="#icinde">Bardağın içi</a><a href="#yer">Bize gel</a></div><button class="bag" id="bag">Sepet (<span id="cnt">0</span>)</button></div></nav>
   <div class="shots" id="shots"></div>
   <div class="copy">
     <div id="txt" style="display:grid;gap:14px"><h1 id="name">Matcha latte</h1><p id="desc">Taze çırpılmış matcha, soğuk süt ve bol buz.</p></div>
@@ -186,7 +186,7 @@ const D=[
  ['karamel','Karamelli latte','Çift espresso, karamel ve soğuk süt.',130,'',1],
  ['hibiskus','Hibiskus limonata','Soğuk demlenmiş hibiskus, limon ve nane.',110,'',0]
 ];
-const WALL=/*WALL*/[]/*END*/;
+const WALL=/*WALL*/["#cdd1b8", "#e4c8c4", "#e8c8a4", "#ccc8d5", "#ddb69e", "#e9baad"]/*END*/;
 const SIZE=[['Orta',0],['Büyük',25]],MILK=[['İnek sütü',0],['Yulaf sütü',20],['Badem sütü',20]];
 let cur=0,sel=0,cart=[];
 const src=i=>`img/${D[i][0]}.webp`,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
