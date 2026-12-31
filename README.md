@@ -76,3 +76,5 @@ export default defineConfig([
 
 `npm run dev` sonrası `/satranc.html` adresinde açılır. Kaynak: `src/satranc/`.
 Bilgisayara karşı (dört seviye) ya da aynı ekranda iki kişi oynanır.
+
+`/satranc3d.html`: iki bilgisayar oyuncusunun maçını 3B izleme sayfası. Kaynak: `src/satranc3d/`.

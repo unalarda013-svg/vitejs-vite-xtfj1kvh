@@ -34,6 +34,8 @@ export class Position {
   castling = 15 // 1 K, 2 Q, 4 k, 8 q
   ep = -1
   kings = [0x74, 0x04] // [beyaz, siyah]
+  /** Saldırganlık: bu taraf, taşlarını rakip şahın yakınında görmeyi sever. */
+  attack: { side: Side; weight: number } | null = null
 
   constructor() {
     const back = [4, 2, 3, 5, 6, 3, 2, 4]
@@ -154,6 +156,7 @@ export class Position {
 
   evaluate() {
     let score = 0, heavy = 0
+    const hunt = this.attack, prey = hunt ? this.kings[hunt.side === 1 ? 1 : 0] : 0
     for (let s = 0; s < 120; s++) {
       if (s & 0x88) { s += 7; continue }
       const p = this.board[s]
@@ -161,6 +164,10 @@ export class Position {
       const a = Math.abs(p)
       if (a > 1 && a < 6) heavy += VAL[a]
       if (a === 6) continue
+      if (hunt && a > 1 && p * hunt.side > 0) {
+        const far = Math.max(Math.abs((s >> 4) - (prey >> 4)), Math.abs((s & 7) - (prey & 7)))
+        score += hunt.side * hunt.weight * (7 - far)
+      }
       const i = (s >> 4) * 8 + (s & 7)
       score += p > 0 ? VAL[a] + PST[a][i] : -(VAL[a] + PST[a][i ^ 56])
     }
@@ -190,11 +197,16 @@ export const LEVELS = [
   { name: 'Üstat', depth: 12, noise: 0, ms: 2000 },
 ]
 
-export function bestMove(history: string[], level: number): string | null {
-  const { depth: maxDepth, noise, ms } = LEVELS[level]
+export interface Skill { depth: number; noise: number; ms: number; attack?: number }
+
+export const bestMove = (history: string[], level: number) => think(history, LEVELS[level])?.uci ?? null
+
+/** En iyi hamle ve hamle sırası gelen taraf açısından puanı (piyon = 100). */
+export function think(history: string[], { depth: maxDepth, noise, ms, attack }: Skill): { uci: string; score: number } | null {
   const pos = new Position()
   const seen = new Set([pos.key()])
   for (const h of history) { pos.play(h); seen.add(pos.key()) }
+  if (attack) pos.attack = { side: pos.side, weight: attack }
   const deadline = Date.now() + ms
   let nodes = 0
 
@@ -237,7 +249,7 @@ export function bestMove(history: string[], level: number): string | null {
     return u
   })
   if (!root.length) return null
-  let best = root[0]
+  let best = root[0], score = 0
   try {
     for (let d = 1; d <= maxDepth; d++) {
       let alpha = -Infinity
@@ -249,11 +261,12 @@ export function bestMove(history: string[], level: number): string | null {
         if (s > alpha) { alpha = s; cur = m }
       }
       best = cur
+      score = alpha
       root = [cur, ...root.filter((m) => m !== cur)]
       if (alpha > MATE - 100) break
     }
   } catch (e) {
     if (!(e instanceof Timeout)) throw e
   }
-  return uci(best)
+  return { uci: uci(best), score }
 }

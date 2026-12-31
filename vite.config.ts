@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rolldownOptions: {
-      input: { main: 'index.html', satranc: 'satranc.html' },
+      input: { main: 'index.html', satranc: 'satranc.html', satranc3d: 'satranc3d.html' },
     },
   },
 })

@@ -1,0 +1,46 @@
+/* Karanlık turnuva salonu: vişne çuhası, bal rengi şimşir, abanoz. Tek tema. */
+:root { color-scheme: dark; --room: #1d0a0d; --wine: #3d0f15; --box: #f0cd97; --hot: #ff6a3c }
+* { box-sizing: border-box; min-width: 0 }
+html, body { height: 100%; margin: 0 }
+body { background: var(--room); color: #fff3e2; font: 17px/1.4 Barlow, 'Segoe UI', sans-serif; overflow: hidden }
+[hidden] { display: none !important }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab }
+#stage:active { cursor: grabbing }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+h2, p { margin: 0 }
+
+header { position: fixed; inset: 0 0 auto; padding: 12px 16px 20px; background: linear-gradient(#1d0a0df2, #1d0a0dcc 60%, #1d0a0d00); pointer-events: none }
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 900px; margin: auto }
+.side { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; opacity: .72; transition: opacity .3s }
+.side.on { opacity: 1 }
+.side b { font: 600 30px/1 'Barlow Condensed', sans-serif } .side small { font-size: 14px; grid-column: 1 }
+.side output { font: 600 48px/1 'Barlow Condensed', sans-serif; grid-area: 1 / 2 / 3 / 3 }
+#b { grid-template-columns: auto 1fr; text-align: right } #b b, #b small { grid-column: 2 } #b output { grid-area: 1 / 1 / 3 / 2 }
+.track { height: 8px; max-width: 900px; margin: 8px auto 4px; background: #120406; box-shadow: 0 0 0 1px #f0cd9766; border-radius: 4px; overflow: hidden }
+#bar { height: 100%; width: 50%; background: var(--box); transition: width .8s cubic-bezier(.3, .9, .3, 1) }
+#odds { font-size: 14px; text-align: center }
+
+footer { position: fixed; inset: auto 0 0; padding: 40px 16px max(14px, env(safe-area-inset-bottom)); background: linear-gradient(#1d0a0d00, #1d0a0de0 35%, #1d0a0d); display: grid; gap: 10px; justify-items: center; pointer-events: none }
+footer > * { pointer-events: auto }
+#call { font: 600 clamp(22px, 3.2vw, 34px)/1.15 'Barlow Condensed', sans-serif; text-align: center; max-width: 34ch; min-height: 1.15em; text-wrap: balance; animation: in .45s cubic-bezier(.2, .9, .3, 1) }
+#call.hot { color: #ffa27f }
+#moves { display: flex; gap: 12px; max-width: min(720px, 100%); overflow-x: auto; scrollbar-width: none; font-size: 15px; min-height: 24px }
+#moves span { flex: none; opacity: .75 } #moves .now { opacity: 1; font-weight: 700; color: var(--box) }
+nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
+button, select { font: 500 16px/1.2 Barlow, 'Segoe UI', sans-serif; color: inherit; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--wine); cursor: pointer }
+button:hover { background: #57171f } button:active { transform: scale(.97) }
+:focus-visible { outline: 3px solid var(--box); outline-offset: 2px }
+.main { background: var(--box); color: #2a0d08; font-weight: 700 } .main:hover { background: #ffe0b0 }
+
+#result { position: fixed; left: 50%; top: 36%; translate: -50% -50%; text-align: center; background: #1d0a0de8; padding: 22px 34px; border-radius: 10px; width: max-content; max-width: calc(100vw - 32px); animation: in .6s cubic-bezier(.2, .9, .3, 1) }
+#result h2 { font: 600 52px/1 'Barlow Condensed', sans-serif; color: var(--box) } #result p { margin: 6px 0 14px }
+dialog { border: 0; border-radius: 10px; padding: 24px; width: min(420px, 100vw - 32px); background: #2a0d12; color: inherit }
+dialog::backdrop { background: #0c0304b3 }
+dialog h2 { font: 600 32px/1 'Barlow Condensed', sans-serif } form { display: grid; gap: 14px }
+label { display: grid; gap: 6px } select { width: 100% } .end { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+@media (max-width: 600px) {
+  .side small { display: none } .side output, #b output { font-size: 38px; grid-row: 1 } .side b { font-size: 26px }
+  nav { display: grid; grid-template-columns: repeat(6, 1fr); width: 100% } nav button { grid-column: span 2; padding: 6px } nav #camera, nav #new { grid-column: span 3 }
+}
+@keyframes in { from { opacity: 0; transform: translateY(14px) } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
